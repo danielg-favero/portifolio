@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "name": "Unauthenticated cache revalidation endpoint",
+      "paths": [
+        "src/app/api/revalidate/route.ts"
+      ]
+    },
+    {
+      "name": "Preview mode can be switched on by any visitor",
+      "paths": [
+        "src/app/api/preview/route.ts"
+      ]
+    },
+    {
+      "name": "Prismic access token stored under a browser-public variable name",
+      "paths": [
+        "src/prismicio.ts"
+      ]
+    },
+    {
+      "name": "Third-party Font Awesome script loaded on every page",
+      "paths": [
+        "src/app/layout.tsx"
+      ]
+    },
+    {
+      "name": "Framework version banner in responses",
+      "paths": [
+        "next.config.js"
+      ]
+    }
+  ]
+}

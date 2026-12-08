@@ -1,7 +1,6 @@
 import { Footer } from "@/components";
 import { Poppins } from "@next/font/google";
 import { Metadata } from "next";
-import Script from "next/script";
 
 import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
@@ -30,10 +29,6 @@ export default function RootLayout({
       >
         {children}
         <Footer />
-        <Script
-          src="https://kit.fontawesome.com/1bf0b701ae.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
