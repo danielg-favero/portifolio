@@ -17,6 +17,7 @@ import {
   stepParticles,
   syncParticles,
 } from "./particles";
+import { isMirrored } from "./tiles";
 
 gsap.registerPlugin(useGSAP);
 
@@ -29,22 +30,21 @@ type ResizeListener = (w: number, h: number) => void;
 
 const LAYER_IDS: DepthLayerId[] = ["far", "mid", "near"];
 
-/** Per-60fps-frame smoothing of the repulsion pointer. */
 const POINTER_SMOOTHING = 0.85;
 
 export interface SectionBackgroundAnimatorProps {
   rootRef: RefObject<HTMLDivElement>;
   preset: SectionBackgroundPreset;
+  tiles: number;
 }
 
-/**
- * Drives one section background (glows, shapes, particles, pointer parallax).
- * Loaded lazily, renders nothing; the static pose comes from <SectionBackground/>.
- * Layers missing from the preset are simply skipped.
- */
+const tileOf = (el: Element): number =>
+  Number(el.closest("[data-tile]")?.getAttribute("data-tile") ?? 0);
+
 export const SectionBackgroundAnimator = ({
   rootRef,
   preset,
+  tiles,
 }: SectionBackgroundAnimatorProps) => {
   useGSAP(
     (_context, contextSafe) => {
@@ -78,15 +78,15 @@ export const SectionBackgroundAnimator = ({
             loops.forEach((l) => l.start());
           };
 
-          // US1: glows drift (far layer).
           if (motionOK) {
             gsap.utils.toArray<HTMLElement>("[data-glow]", root).forEach((el, i) => {
-              const glow = preset.glows[i];
+              const glow = preset.glows[i % preset.glows.length];
               if (!glow) return;
               const { drift } = glow;
+              const flip = isMirrored(tileOf(el)) ? -1 : 1;
               tweens.push(
                 gsap.to(el, {
-                  xPercent: drift.x,
+                  xPercent: drift.x * flip,
                   yPercent: drift.y,
                   scale: drift.scale,
                   duration: drift.duration,
@@ -98,17 +98,22 @@ export const SectionBackgroundAnimator = ({
             });
           }
 
-          // US1: particles on the canvas (near layer).
           const canvas = root.querySelector<HTMLCanvasElement>(
             '[data-layer="near"] canvas',
           );
           const ctx2d = canvas?.getContext("2d");
           const particles: Particle[] = [];
           const pointer: Pointer = { x: 0, y: 0, active: false };
-          // Pointer in client coordinates; mapped to the (sticky, parallaxed) canvas each frame.
           const pointerTarget = { x: 0, y: 0, snap: false };
           let w = 0;
           let h = 0;
+          const nearLayer = root.querySelector<HTMLElement>('[data-layer="near"]');
+          const canvasOffset = () =>
+            canvas && nearLayer
+              ? canvas.getBoundingClientRect().top -
+                nearLayer.getBoundingClientRect().top
+              : 0;
+          let lastOffset = 0;
 
           if (canvas && ctx2d) {
             const color = getComputedStyle(canvas).color;
@@ -125,6 +130,7 @@ export const SectionBackgroundAnimator = ({
               syncParticles(particles, w, h, nextW, nextH);
               w = nextW;
               h = nextH;
+              lastOffset = canvasOffset();
 
               if (!motionOK) drawParticles(ctx2d, particles, color, dpr);
             });
@@ -133,7 +139,6 @@ export const SectionBackgroundAnimator = ({
               const tick = (_time: number, deltaTime: number) => {
                 const dt = deltaTime / 1000;
 
-                // US3: smoothed repulsion pointer, in canvas coordinates.
                 if (pointer.active) {
                   const rect = canvas.getBoundingClientRect();
                   const tx = pointerTarget.x - rect.left;
@@ -147,6 +152,13 @@ export const SectionBackgroundAnimator = ({
                     pointer.x += (tx - pointer.x) * k;
                     pointer.y += (ty - pointer.y) * k;
                   }
+                }
+
+                const offset = canvasOffset();
+                const scrolled = offset - lastOffset;
+                if (scrolled !== 0) {
+                  lastOffset = offset;
+                  for (const p of particles) p.y -= scrolled;
                 }
 
                 stepParticles(particles, dt, w, h, pointer);
@@ -171,14 +183,14 @@ export const SectionBackgroundAnimator = ({
             }
           }
 
-          // US2: shapes spin in place (mid layer).
           if (motionOK) {
             gsap.utils.toArray<SVGGElement>("[data-shape]", root).forEach((el, i) => {
-              const shape = preset.shapes[i];
+              const shape = preset.shapes[i % preset.shapes.length];
               if (!shape) return;
+              const flip = isMirrored(tileOf(el)) ? -1 : 1;
               tweens.push(
                 gsap.to(el, {
-                  rotation: 360 * shape.direction,
+                  rotation: 360 * shape.direction * flip,
                   duration: shape.period,
                   ease: "none",
                   repeat: -1,
@@ -188,7 +200,6 @@ export const SectionBackgroundAnimator = ({
             });
           }
 
-          // US3: pointer parallax + repulsion, fine pointers only.
           if (motionOK && finePointer) {
             const layers = LAYER_IDS.flatMap((id) => {
               const el = root.querySelector<HTMLElement | SVGSVGElement>(
@@ -210,7 +221,6 @@ export const SectionBackgroundAnimator = ({
               const rect = root.getBoundingClientRect();
               if (rect.width === 0 || rect.height === 0) return;
 
-              // Normalise over the visible part of the section (tall sections).
               const top = Math.max(rect.top, 0);
               const bottom = Math.min(rect.bottom, window.innerHeight);
               const visibleH = Math.max(bottom - top, 1);
@@ -253,10 +263,8 @@ export const SectionBackgroundAnimator = ({
             onResize.forEach((fn) => fn(width, height));
           });
           resizeObserver.observe(root);
-          // The sticky canvas follows the viewport height, not the section's.
           if (canvas) resizeObserver.observe(canvas);
 
-          // Pause everything while the section is off-screen (also rotation-only presets).
           let intersectionObserver: IntersectionObserver | undefined;
           if (motionOK) {
             intersectionObserver = new IntersectionObserver(
@@ -269,7 +277,6 @@ export const SectionBackgroundAnimator = ({
             intersectionObserver.observe(section);
           }
 
-          // Tweens are reverted by matchMedia/useGSAP; only stop what they don't own.
           return () => {
             resizeObserver.disconnect();
             intersectionObserver?.disconnect();
@@ -279,7 +286,7 @@ export const SectionBackgroundAnimator = ({
         },
       );
     },
-    { scope: rootRef, dependencies: [preset] },
+    { scope: rootRef, dependencies: [preset, tiles] },
   );
 
   return null;

@@ -248,6 +248,17 @@ Projeto Next.js único. Código da feature em `src/slices/Hero/HeroBackground/` 
 
 ---
 
+## Phase 9b: Ajuste pós-feedback (2026-12-08)
+
+- [X] T037 [US4] *(substituída pela T039 após feedback)* Densidade em seções altas (Experiência mostrava poucos elementos): em `src/components/SectionBackground/index.tsx`, cada camada vira trilho de altura total (`absolute inset-y-0 -inset-x-[5%]`, recebe a paralaxe) com uma janela `sticky top-0 h-[min(100%,100svh)]` (div dos brilhos, `<svg>` das formas, canvas). Ver research R15.
+- [X] T038 [US4] Validar: em Experiência, 9 elementos (7 formas + 2 brilhos) na tela a 5%, 50% e 95% da rolagem; janelas = `min(seção, viewport)` nas 5 seções; Hero sem mudança visual; sem erros de console.
+
+- [X] T039 [US4] Formas e brilhos rolam com o conteúdo (feedback: com T037 ficavam parados na tela): camadas `far`/`mid` voltam a ter a altura da seção e a composição é repetida em blocos verticais (`src/components/SectionBackground/tiles.ts`: `tileCount`, `mirrorX`, `isMirrored`; hook `useTiles` em `index.tsx`; blocos ímpares espelhados). O animator recebe `tiles`, lê o bloco por `[data-tile]`, inverte rotação/deriva nos blocos espelhados e é recriado quando `tiles` muda.
+- [X] T040 [US4] Partículas rolam com o conteúdo: o canvas continua `sticky` do tamanho da viewport, e o loop desloca as partículas pelo deslocamento do canvas na camada; *wrap* modular em `particles.ts`.
+- [X] T041 [US4] Validar: Experiência com 9 blocos e ~10 elementos na tela a 5/30/50/75/95% da rolagem; forma desloca 200 px para 200 px de rolagem; partículas deslocam 120 px para 120 px de rolagem (correlação do canvas); formas do último bloco giram; Hero, Sobre Mim e Na Mídia com 1 bloco, Projetos com 2; sem erros de console.
+
+---
+
 ## Phase 10: Validação final
 
 - [ ] T021 Rodar `yarn lint`, `yarn check:contrast` e `yarn build` (o `prebuild` exige `ui_labels` publicado no Prismic; ver Notes do checklist) e executar o roteiro completo do [quickstart.md](./quickstart.md), passos 1–24:

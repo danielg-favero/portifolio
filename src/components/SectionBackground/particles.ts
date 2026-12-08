@@ -5,7 +5,6 @@ export interface Particle {
   y: number;
   vx: number;
   vy: number;
-  /** Cruise velocity the damping converges back to. */
   cx: number;
   cy: number;
   r: number;
@@ -25,6 +24,13 @@ const clamp = (value: number, min: number, max: number) =>
 
 const between = ([min, max]: [number, number], rand: () => number) =>
   min + (max - min) * rand();
+
+const wrap = (v: number, r: number, size: number): number => {
+  if (v >= -r && v <= size + r) return v;
+  const span = size + 2 * r;
+  if (span <= 0) return v;
+  return ((((v + r) % span) + span) % span) - r;
+};
 
 export const targetCount = (w: number, h: number): number => {
   if (w <= 0 || h <= 0) return 0;
@@ -57,7 +63,6 @@ export const createParticle = (
   };
 };
 
-/** Rescales positions to the new area and adds/removes particles to keep density constant. */
 export const syncParticles = (
   list: Particle[],
   prevW: number,
@@ -108,10 +113,8 @@ export const stepParticles = (
     p.x += p.vx * dt;
     p.y += p.vy * dt;
 
-    if (p.x < -p.r) p.x = w + p.r;
-    else if (p.x > w + p.r) p.x = -p.r;
-    if (p.y < -p.r) p.y = h + p.r;
-    else if (p.y > h + p.r) p.y = -p.r;
+    p.x = wrap(p.x, p.r, w);
+    p.y = wrap(p.y, p.r, h);
   }
 };
 

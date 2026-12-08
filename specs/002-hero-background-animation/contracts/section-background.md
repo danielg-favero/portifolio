@@ -40,11 +40,16 @@ Uso direto, quando necessário: `<SectionBackground preset="about" />`, como pri
 ```text
 div[data-section-bg][data-preset="<id>"]   aria-hidden, máscaras (bordas + zona calma na Hero)
 ├── div[data-layer="far"]                  brilhos — só se o preset tiver brilhos; opacity = intensity.far
-│   └── div[data-glow] × n
-├── svg[data-layer="mid"]                  formas — sempre; opacity = intensity.mid
-│   └── g[data-shape] × n                  (polygon | circle), rotação em torno do próprio centro
-└── div[data-layer="near"]                 partículas — só se preset.particles; opacity = intensity.near; altura da seção
-    └── canvas                             sticky top-0, altura da viewport (seções altas não geram canvas gigante)
+│   └── div[data-tile] × tiles             bloco vertical (100/tiles % da altura)
+│       └── div[data-glow] × n
+├── div[data-layer="mid"]                  formas — sempre; opacity = intensity.mid
+│   └── svg (focusable=false)
+│       └── svg[data-tile] × tiles
+│           └── g[data-shape] × n          (polygon | circle), rotação em torno do próprio centro
+└── div[data-layer="near"]                 partículas — só se preset.particles; opacity = intensity.near
+    └── canvas                             sticky top-0, altura min(seção, viewport)
+
+Cada `[data-layer]` tem a altura da seção (`absolute inset-y-0`, recebe a paralaxe). Brilhos e formas rolam com o conteúdo e se repetem em `tiles` blocos (blocos ímpares espelhados); o canvas fica na tela e as partículas são deslocadas pela rolagem. O animator lê o bloco de cada elemento pelo ancestral `[data-tile]`.
 ```
 
 O animator localiza os elementos só pelos atributos `data-*` (seletores com escopo no `useGSAP`), nunca por classes de estilo. As listas `[data-glow]` e `[data-shape]` seguem a ordem de `preset.glows` e `preset.shapes`. Camadas ausentes são simplesmente ignoradas (sem tweens, sem loop, sem `quickTo`).
@@ -58,5 +63,6 @@ O animator localiza os elementos só pelos atributos `data-*` (seletores com esc
 | Ponteiro sai da seção | Camadas voltam a 0 em ~1 s; repulsão desativada |
 | Toque / sem `hover` | Sem listeners de ponteiro; animação ambiente normal |
 | Seção fora da tela | Tudo daquela seção pausado; retoma do mesmo estado |
+| Seção mais alta que a tela | Brilhos, formas e partículas rolam com o conteúdo; a composição se repete a cada ~altura da tela (blocos ímpares espelhados), mantendo a densidade |
 | Redimensionamento | Canvas e quantidade de partículas recalculados; brilhos e formas em % se reposicionam sozinhos |
 | Desmontagem | Tweens revertidos, ticker removido, observers e listeners desconectados |

@@ -86,6 +86,7 @@ O visitante continua rolando a página e percebe que o fundo acompanha o site in
 - **Duas seções visíveis ao mesmo tempo** (na fronteira): ambas animam, cada uma com a sua reação ao cursor, sem duplicar trabalho das seções fora da tela.
 - **Conteúdo ocupando a largura toda** (Sobre Mim, Experiência, Projetos, Na Mídia): não existe área central livre; o fundo é atenuado na seção inteira para manter o contraste.
 - **Fronteira entre seções**: brilhos e formas não podem terminar num corte reto na borda da seção.
+- **Seções mais altas que a tela** (Experiência tem ~9 telas): o fundo mantém a mesma densidade das outras seções em qualquer ponto da rolagem, em vez de poucos elementos espalhados pela altura total, e os elementos rolam junto com o conteúdo (não ficam parados na tela).
 - **Redimensionamento ou rotação da tela**: brilhos, partículas e formas se redistribuem pela nova área sem se acumular em um canto e sem deixar regiões vazias.
 - **Dispositivos de baixo desempenho ou telas pequenas**: a quantidade de partículas é reduzida proporcionalmente à área da tela, para manter a fluidez.
 - **Falha ou demora no carregamento da animação**: a Hero continua totalmente funcional e legível sobre o fundo escuro atual; o conteúdo nunca espera a animação para aparecer.

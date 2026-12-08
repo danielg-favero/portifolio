@@ -5,8 +5,6 @@ import type {
   SectionBackgroundPresetId,
 } from "./config";
 
-// Limits for every value here: specs/002-hero-background-animation/data-model.md.
-// Intensities of the content presets are mirrored in scripts/check-contrast.mjs.
 
 const HERO: HeroPreset = {
   id: "hero",
@@ -14,7 +12,6 @@ const HERO: HeroPreset = {
   particles: true,
   particleTone: "content.accent",
   intensity: { far: 1, mid: 1, near: 1 },
-  // Every glow and shape sits outside the central 60% × 45% ellipse (calm zone).
   glows: [
     { id: "glow-top-left", x: 12, y: 18, size: 55, tone: "action.bg", opacity: 0.32, drift: { x: 6, y: 5, scale: 1.12, duration: 18 } },
     { id: "glow-top-right", x: 88, y: 24, size: 45, tone: "content.accent", opacity: 0.22, drift: { x: -5, y: 7, scale: 0.92, duration: 22 } },

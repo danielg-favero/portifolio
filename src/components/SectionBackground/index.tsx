@@ -1,6 +1,6 @@
 "use client";
 
-import React, { CSSProperties, useRef } from "react";
+import React, { CSSProperties, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
 import { cn } from "@/utils";
@@ -15,6 +15,7 @@ import {
 } from "./config";
 import { PRESETS } from "./presets";
 import { hexagonPoints, trianglePoints } from "./shapes";
+import { mirrorX, tileCount, tileIndexes } from "./tiles";
 
 export type { SectionBackgroundPresetId } from "./config";
 
@@ -26,7 +27,7 @@ const SectionBackgroundAnimator = dynamic(
   { ssr: false },
 );
 
-const ShapeMark = ({ shape }: { shape: Shape }) => {
+const ShapeMark = ({ shape, tile }: { shape: Shape; tile: number }) => {
   const paint =
     shape.variant === "filled"
       ? { className: "fill-current" }
@@ -39,7 +40,7 @@ const ShapeMark = ({ shape }: { shape: Shape }) => {
         };
 
   return (
-    <svg x={`${shape.x}%`} y={`${shape.y}%`} overflow="visible">
+    <svg x={`${mirrorX(shape.x, tile)}%`} y={`${shape.y}%`} overflow="visible">
       <g
         data-shape
         opacity={shape.opacity}
@@ -57,24 +58,47 @@ const ShapeMark = ({ shape }: { shape: Shape }) => {
   );
 };
 
+const LAYER_TRACK = "absolute inset-y-0 -inset-x-[5%]";
+
 const layerStyle = (
   preset: SectionBackgroundPreset,
   id: DepthLayerId,
 ): CSSProperties | undefined =>
   preset.intensity[id] < 1 ? { opacity: preset.intensity[id] } : undefined;
 
+const useTiles = (rootRef: React.RefObject<HTMLElement>) => {
+  const [tiles, setTiles] = useState(1);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const update = () =>
+      setTiles(tileCount(root.offsetHeight, window.innerHeight));
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(root);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [rootRef]);
+
+  return tiles;
+};
+
 export interface SectionBackgroundProps {
   preset: SectionBackgroundPresetId;
 }
 
-/**
- * Decorative animated background for a section (glows, shapes, particles).
- * Render it as the first child of a `relative isolate` element; `Section`
- * does that through its `background` prop.
- */
 export const SectionBackground = ({ preset: presetId }: SectionBackgroundProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const preset = PRESETS[presetId];
+  const tiles = useTiles(rootRef);
+  const tileList = tileIndexes(tiles);
+  const tileHeight = 100 / tiles;
 
   return (
     <>
@@ -89,55 +113,77 @@ export const SectionBackground = ({ preset: presetId }: SectionBackgroundProps) 
         {preset.glows.length > 0 && (
           <div
             data-layer="far"
-            className="absolute -inset-[5%]"
+            className={LAYER_TRACK}
             style={layerStyle(preset, "far")}
           >
-            {preset.glows.map((glow) => (
+            {tileList.map((tile) => (
               <div
-                key={glow.id}
-                data-glow
-                className={cn("absolute rounded-full", TONE_CLASS[glow.tone])}
-                style={{
-                  left: `calc(${glow.x}% - ${glow.size / 2}vmin)`,
-                  top: `calc(${glow.y}% - ${glow.size / 2}vmin)`,
-                  width: `${glow.size}vmin`,
-                  height: `${glow.size}vmin`,
-                  opacity: glow.opacity,
-                  background:
-                    "radial-gradient(circle, currentColor 0%, transparent 70%)",
-                }}
-              />
+                key={tile}
+                data-tile={tile}
+                className="absolute inset-x-0"
+                style={{ top: `${tile * tileHeight}%`, height: `${tileHeight}%` }}
+              >
+                {preset.glows.map((glow) => (
+                  <div
+                    key={glow.id}
+                    data-glow
+                    className={cn("absolute rounded-full", TONE_CLASS[glow.tone])}
+                    style={{
+                      left: `calc(${mirrorX(glow.x, tile)}% - ${glow.size / 2}vmin)`,
+                      top: `calc(${glow.y}% - ${glow.size / 2}vmin)`,
+                      width: `${glow.size}vmin`,
+                      height: `${glow.size}vmin`,
+                      opacity: glow.opacity,
+                      background:
+                        "radial-gradient(circle, currentColor 0%, transparent 70%)",
+                    }}
+                  />
+                ))}
+              </div>
             ))}
           </div>
         )}
-        <svg
+        <div
           data-layer="mid"
-          focusable="false"
-          className="absolute -inset-[5%] h-[110%] w-[110%] overflow-visible"
+          className={LAYER_TRACK}
           style={layerStyle(preset, "mid")}
         >
-          {preset.shapes.map((shape) => (
-            <ShapeMark key={shape.id} shape={shape} />
-          ))}
-        </svg>
+          <svg
+            focusable="false"
+            className="block h-full w-full overflow-visible"
+          >
+            {tileList.map((tile) => (
+              <svg
+                key={tile}
+                data-tile={tile}
+                y={`${tile * tileHeight}%`}
+                width="100%"
+                height={`${tileHeight}%`}
+                overflow="visible"
+              >
+                {preset.shapes.map((shape) => (
+                  <ShapeMark key={shape.id} shape={shape} tile={tile} />
+                ))}
+              </svg>
+            ))}
+          </svg>
+        </div>
         {preset.particles && (
-          // The canvas is viewport-sized and sticky, so tall sections don't get a
-          // huge canvas; `overflow-clip` on the root (not hidden) keeps sticky working.
           <div
             data-layer="near"
-            className="absolute inset-y-0 -inset-x-[5%]"
+            className={LAYER_TRACK}
             style={layerStyle(preset, "near")}
           >
             <canvas
               className={cn(
-                "sticky top-0 h-[100svh] w-full",
+                "sticky top-0 block h-[min(100%,100svh)] w-full",
                 TONE_CLASS[preset.particleTone],
               )}
             />
           </div>
         )}
       </div>
-      <SectionBackgroundAnimator rootRef={rootRef} preset={preset} />
+      <SectionBackgroundAnimator rootRef={rootRef} preset={preset} tiles={tiles} />
     </>
   );
 };

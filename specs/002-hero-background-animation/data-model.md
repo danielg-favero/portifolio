@@ -34,7 +34,7 @@ Igual em todos os presets.
 | Campo | Tipo | Regra |
 |---|---|---|
 | `id` | string | único no preset |
-| `x`, `y` | % da seção | posição de base; na Hero, fora da zona calma |
+| `x`, `y` | % do bloco vertical (ver Tiling) | posição de base; na Hero, fora da zona calma |
 | `size` | % da menor dimensão da viewport (`vmin`) | 35–60 |
 | `tone` | `Tone` | `action.bg` \| `action.hover` \| `content.accent` (este só na Hero) |
 | `opacity` | 0–1 | ≤ 0,35 |
@@ -47,7 +47,7 @@ Igual em todos os presets.
 | `id` | string | único no preset |
 | `kind` | `"triangle" \| "circle" \| "hexagon"` | cada tipo aparece ao menos uma vez por preset |
 | `variant` | `"filled" \| "outline" \| "dashed"` | cada variante aparece ao menos uma vez por preset (FR-006) |
-| `x`, `y` | % da seção | na Hero, fora da zona calma; nos demais, de preferência nas laterais (x ≤ 15 ou ≥ 85) e espalhadas na altura |
+| `x`, `y` | % do bloco vertical (ver Tiling) | na Hero, fora da zona calma; nos demais, de preferência nas laterais (x ≤ 15 ou ≥ 85) e espalhadas na altura |
 | `size` | px (base) | 24–96. Triângulo: lado; círculo: diâmetro; hexágono: 2 × raio circunscrito |
 | `tone` | `Tone` | conforme a tabela de tons |
 | `opacity` | 0–1 | ≤ 0,4 |
@@ -73,7 +73,7 @@ Igual em todos os presets.
 | `repelForce` | 260 px/s² | intensidade no centro, decai com `(1 − d/r)²` |
 | `damping` | 0,92/quadro a 60 fps (normalizado por `dt`) | volta à velocidade de cruzeiro |
 | `maxDpr` | 2 | limite do canvas |
-| canvas | viewport | o canvas tem a altura da viewport (`100svh`) e é `sticky` dentro da camada `near`; a densidade vale para a área visível, não para a seção inteira |
+| canvas | janela | o canvas tem a altura `min(seção, viewport)` e é `sticky` dentro da camada `near`; as partículas são deslocadas pelo deslocamento do canvas na seção, então rolam com o conteúdo |
 
 Igual em todos os presets que têm partículas; a cor vem do preset (`particleTone`).
 
@@ -90,6 +90,13 @@ Igual em todos os presets que têm partículas; a cor vem do preset (`particleTo
 | Campo | Valor | Regra |
 |---|---|---|
 | `size` | 96 px | máscara linear vertical: 0 na borda superior e inferior, 1 a partir de 96 px (FR-023). Era 12% da altura no plano: em Experiência (~6 900 px de altura) isso daria ~830 px de esmaecimento |
+
+### Tiling (seções altas)
+
+| Campo | Valor | Regra |
+|---|---|---|
+| `tiles` | `max(1, round(altura da seção / altura da viewport))` | brilhos e formas repetidos em `tiles` blocos de `100/tiles %` da altura; medido no cliente, 1 no SSR |
+| espelhamento | blocos ímpares | `x → 100 − x`; rotação das formas e deriva horizontal dos brilhos invertidas |
 
 ### SectionBackgroundPreset
 
