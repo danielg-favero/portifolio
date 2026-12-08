@@ -1,26 +1,39 @@
 "use client";
 
-import { Typewritter } from "@/components";
+import { useEffect, useState } from "react";
+
+import { VisuallyHidden } from "@/components";
 import { MultiTypewritter } from "@/components/MultiTypewritter";
+import { usePrefersReducedMotion } from "@/hooks";
 
 interface DescriptionTypewritterProps {
   descriptions: string;
 }
 
+const textStyles =
+  "font-light text-body text-content-primary text-center lg:text-left";
+
 export const DescriptionTypewritter: React.FC<DescriptionTypewritterProps> = ({
   descriptions,
 }) => {
-  const splittedDescriptions = descriptions
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => setHasMounted(true), []);
+
+  const items = descriptions
     .split(",")
-    .map((word) => word + "          ");
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  if (!hasMounted || prefersReducedMotion) {
+    return <p className={textStyles}>{items.join(" · ")}</p>;
+  }
 
   return (
-    <div className="flex">
-      <MultiTypewritter
-        className="font-light text-sm lg:text-xl text-neutral-100 text-center lg:text-left"
-        words={splittedDescriptions}
-        delay={100}
-      />
-    </div>
+    <p className={`${textStyles} min-h-[44px]`}>
+      <VisuallyHidden>{items.join(", ")}</VisuallyHidden>
+      <MultiTypewritter words={items} delay={100} />
+    </p>
   );
 };

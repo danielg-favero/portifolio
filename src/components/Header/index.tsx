@@ -5,14 +5,13 @@ import { GroupField } from "@prismicio/client";
 
 import { DesktopHeader } from "./DesktopHeader";
 import { MobileHeader } from "./MobileHeader";
-export * from "./HeaderLink";
-export * from "./types";
+export { HeaderLink } from "./HeaderLink";
+export type { IHeaderLinkProps } from "./types";
 
 import {
   PageHeaderDocumentDataLinksItem,
   Simplify,
 } from "../../../prismicio-types";
-import { Locales } from "@/types";
 
 interface HeaderProps {
   links: GroupField<Simplify<PageHeaderDocumentDataLinksItem>>;

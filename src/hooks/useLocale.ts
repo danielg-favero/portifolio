@@ -2,14 +2,14 @@ import { useParams } from "next/navigation";
 
 import { AvailableLocales } from "@/types";
 
-function isValidLocale(locale: string): locale is AvailableLocales {
-  return locale === "pt-br" || locale === "en-us";
+const KNOWN_LOCALES: readonly AvailableLocales[] = ["pt-br", "en-us"];
+
+export function isKnownLocale(locale: string): locale is AvailableLocales {
+  return (KNOWN_LOCALES as readonly string[]).includes(locale);
 }
 
 export function useLocale() {
   const params = useParams<{ lang: string }>();
 
-  return {
-    currentLocale: isValidLocale(params.lang) ? params.lang : "en-us",
-  };
+  return { currentLocale: params?.lang ?? "" };
 }

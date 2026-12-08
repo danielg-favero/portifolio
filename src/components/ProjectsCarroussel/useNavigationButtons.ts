@@ -7,6 +7,9 @@ type UseNavigationButtonsType = {
   nextBtnDisabled: boolean;
   onPrevButtonClick: () => void;
   onNextButtonClick: () => void;
+  selectedIndex: number;
+  slideCount: number;
+  hasMoved: boolean;
 };
 
 export const useNavigationButtons = (
@@ -14,33 +17,48 @@ export const useNavigationButtons = (
 ): UseNavigationButtonsType => {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(true);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [slideCount, setSlideCount] = useState(0);
+  const [hasMoved, setHasMoved] = useState(false);
 
   const onPrevButtonClick = useCallback(() => {
-    if (!emblaApi) return;
-    emblaApi.scrollPrev();
+    emblaApi?.scrollPrev();
   }, [emblaApi]);
 
   const onNextButtonClick = useCallback(() => {
-    if (!emblaApi) return;
-    emblaApi.scrollNext();
+    emblaApi?.scrollNext();
   }, [emblaApi]);
 
-  const onSelect = useCallback((emblaApi: EmblaCarouselType) => {
-    setPrevBtnDisabled(!emblaApi.canScrollPrev());
-    setNextBtnDisabled(!emblaApi.canScrollNext());
+  const sync = useCallback((api: EmblaCarouselType) => {
+    setPrevBtnDisabled(!api.canScrollPrev());
+    setNextBtnDisabled(!api.canScrollNext());
+    setSelectedIndex(api.selectedScrollSnap());
+    setSlideCount(api.slideNodes().length);
   }, []);
 
   useEffect(() => {
     if (!emblaApi) return;
 
-    onSelect(emblaApi);
-    emblaApi.on("reInit", onSelect).on("select", onSelect);
-  }, [emblaApi, onSelect]);
+    const onSelect = (api: EmblaCarouselType) => {
+      sync(api);
+      setHasMoved(true);
+    };
+
+    sync(emblaApi);
+    emblaApi.on("reInit", sync).on("select", onSelect);
+
+    return () => {
+      emblaApi.off("reInit", sync).off("select", onSelect);
+    };
+  }, [emblaApi, sync]);
 
   return {
     prevBtnDisabled,
     nextBtnDisabled,
     onPrevButtonClick,
     onNextButtonClick,
+    selectedIndex,
+    slideCount,
+    hasMoved,
   };
 };

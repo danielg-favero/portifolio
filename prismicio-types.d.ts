@@ -131,7 +131,295 @@ export type PageHeaderDocument<Lang extends string = string> =
     Lang
   >;
 
-export type AllDocumentTypes = HomepageDocument | PageHeaderDocument;
+/**
+ * Content for UI Labels documents
+ */
+interface UiLabelsDocumentData {
+  /**
+   * Language Name field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome do idioma no próprio idioma (ex.: Português)
+   * - **API ID Path**: ui_labels.language_name
+   * - **Tab**: Geral
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  language_name: prismic.KeyTextField;
+
+  /**
+   * Language Label field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Rótulo do seletor de idioma
+   * - **API ID Path**: ui_labels.language_label
+   * - **Tab**: Geral
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  language_label: prismic.KeyTextField;
+
+  /**
+   * Loading field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Texto do indicador de carregamento
+   * - **API ID Path**: ui_labels.loading
+   * - **Tab**: Geral
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  loading: prismic.KeyTextField;
+
+  /**
+   * Skip To Content field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link para pular ao conteúdo
+   * - **API ID Path**: ui_labels.skip_to_content
+   * - **Tab**: Acessibilidade
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  skip_to_content: prismic.KeyTextField;
+
+  /**
+   * Opens In New Tab field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Sufixo de links externos
+   * - **API ID Path**: ui_labels.opens_in_new_tab
+   * - **Tab**: Acessibilidade
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  opens_in_new_tab: prismic.KeyTextField;
+
+  /**
+   * Nav Label field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome da navegação principal
+   * - **API ID Path**: ui_labels.nav_label
+   * - **Tab**: Navegação
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  nav_label: prismic.KeyTextField;
+
+  /**
+   * Nav Open field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Botão que abre o menu mobile
+   * - **API ID Path**: ui_labels.nav_open
+   * - **Tab**: Navegação
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  nav_open: prismic.KeyTextField;
+
+  /**
+   * Nav Close field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Botão que fecha o menu mobile
+   * - **API ID Path**: ui_labels.nav_close
+   * - **Tab**: Navegação
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  nav_close: prismic.KeyTextField;
+
+  /**
+   * Social LinkedIn field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome do link do LinkedIn
+   * - **API ID Path**: ui_labels.social_linkedin
+   * - **Tab**: Hero
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  social_linkedin: prismic.KeyTextField;
+
+  /**
+   * Social GitHub field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome do link do GitHub
+   * - **API ID Path**: ui_labels.social_github
+   * - **Tab**: Hero
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  social_github: prismic.KeyTextField;
+
+  /**
+   * Social Mail field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome do link de e-mail
+   * - **API ID Path**: ui_labels.social_mail
+   * - **Tab**: Hero
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  social_mail: prismic.KeyTextField;
+
+  /**
+   * Download Hint field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Complemento do botão de currículo
+   * - **API ID Path**: ui_labels.download_hint
+   * - **Tab**: Sobre
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  download_hint: prismic.KeyTextField;
+
+  /**
+   * Experience Present field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Experiência sem data de término
+   * - **API ID Path**: ui_labels.experience_present
+   * - **Tab**: Experiência
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  experience_present: prismic.KeyTextField;
+
+  /**
+   * Projects Carousel Label field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nome do carrossel de projetos
+   * - **API ID Path**: ui_labels.projects_carousel_label
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  projects_carousel_label: prismic.KeyTextField;
+
+  /**
+   * Previous Project field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Botão de projeto anterior
+   * - **API ID Path**: ui_labels.previous_project
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  previous_project: prismic.KeyTextField;
+
+  /**
+   * Next Project field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Botão de próximo projeto
+   * - **API ID Path**: ui_labels.next_project
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  next_project: prismic.KeyTextField;
+
+  /**
+   * Project Position field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use {n} e {total}
+   * - **API ID Path**: ui_labels.project_position
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  project_position: prismic.KeyTextField;
+
+  /**
+   * Read More field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Expandir descrição
+   * - **API ID Path**: ui_labels.read_more
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  read_more: prismic.KeyTextField;
+
+  /**
+   * Read Less field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Recolher descrição
+   * - **API ID Path**: ui_labels.read_less
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  read_less: prismic.KeyTextField;
+
+  /**
+   * Show More Tags field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use {n}
+   * - **API ID Path**: ui_labels.show_more_tags
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  show_more_tags: prismic.KeyTextField;
+
+  /**
+   * Link GitHub field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link do código
+   * - **API ID Path**: ui_labels.link_github
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  link_github: prismic.KeyTextField;
+
+  /**
+   * Link Website field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link do site
+   * - **API ID Path**: ui_labels.link_website
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  link_website: prismic.KeyTextField;
+
+  /**
+   * Link Paper field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link do artigo
+   * - **API ID Path**: ui_labels.link_paper
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  link_paper: prismic.KeyTextField;
+
+  /**
+   * Link Video field in *UI Labels*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Link do vídeo
+   * - **API ID Path**: ui_labels.link_video
+   * - **Tab**: Projetos
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  link_video: prismic.KeyTextField;
+}
+
+/**
+ * UI Labels document from Prismic
+ *
+ * - **API ID**: `ui_labels`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type UiLabelsDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<UiLabelsDocumentData>,
+    "ui_labels",
+    Lang
+  >;
+
+export type AllDocumentTypes =
+  | HomepageDocument
+  | PageHeaderDocument
+  | UiLabelsDocument;
 
 /**
  * Primary content in *About → Default → Primary*
@@ -671,6 +959,8 @@ declare module "@prismicio/client" {
       PageHeaderDocument,
       PageHeaderDocumentData,
       PageHeaderDocumentDataLinksItem,
+      UiLabelsDocument,
+      UiLabelsDocumentData,
       AllDocumentTypes,
       AboutSlice,
       AboutSliceDefaultPrimary,

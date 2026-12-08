@@ -1,39 +1,61 @@
-import { AvailableLocales, Locales } from "@/types";
-import { PrismicNextLink } from "@prismicio/next";
+import Link from "next/link";
+
+import { VisuallyHidden } from "@/components/VisuallyHidden";
+import { Locales } from "@/types";
+import { cn, toHtmlLang } from "@/utils";
 
 interface LanguageSwitcherProps {
   locales: Locales[];
+  currentLang: string;
+  languageNames: Record<string, string>;
+  label: string;
 }
 
-const localeLabels: Record<AvailableLocales, string> = {
-  "en-us": "EN",
-  "pt-br": "BR",
-};
+const localeFlags = [
+  { label: "PT", value: "pt-br", flag: "🇧🇷" },
+  { label: "EN", value: "en-us", flag: "🇺🇸" },
+];
 
-const localeIcons: Record<AvailableLocales, string> = {
-  "en-us": "🇺🇸",
-  "pt-br": "🇧🇷",
-};
+export const LanguageSwitcher = ({
+  locales,
+  currentLang,
+  languageNames,
+  label,
+}: LanguageSwitcherProps) => (
+  <nav
+    aria-label={label}
+    className="absolute z-10 top-2 left-2 lg:top-6 lg:left-6"
+  >
+    <ul className="flex flex-wrap items-center gap-1">
+      {locales.map(({ lang }) => {
+        const isCurrent = lang === currentLang;
+        const htmlLang = toHtmlLang(lang);
+        const locale = localeFlags.find(({ value }) => value === lang);
 
-export const LanguageSwitcher = ({ locales }: LanguageSwitcherProps) => (
-  <div className="flex flex-wrap gap-3 absolute z-10 top-4 left-4 lg:top-8 lg:left-8">
-    <span aria-hidden>
-      {localeIcons[locales[0].lang as keyof typeof localeLabels]}
-    </span>
-    <ul className="flex flex-wrap gap-3">
-      {locales.map((locale) => (
-        <li key={locale.lang} className="first:font-semibold text-neutral-100">
-          <PrismicNextLink
-            href={locale.url}
-            locale={locale.lang}
-            aria-label={`Change language to ${locale.lang_name}`}
-            className="p-2"
-          >
-            {localeLabels[locale.lang as keyof typeof localeLabels] ||
-              locale.lang}
-          </PrismicNextLink>
-        </li>
-      ))}
+        return (
+          <li key={lang}>
+            <Link
+              href={`/${lang}`}
+              lang={htmlLang}
+              hrefLang={htmlLang}
+              aria-current={isCurrent ? "true" : undefined}
+              className={cn(
+                "inline-flex items-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-sm text-body-sm",
+                "underline-offset-4 decoration-2",
+                isCurrent
+                  ? "text-content-primary decoration-action-bg"
+                  : "text-content-secondary hover:text-content-primary",
+              )}
+            >
+              {locale && <span aria-hidden="true">{locale.flag}</span>}
+              {locale?.label ?? htmlLang}
+              {languageNames[lang] && (
+                <VisuallyHidden> {languageNames[lang]}</VisuallyHidden>
+              )}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
-  </div>
+  </nav>
 );

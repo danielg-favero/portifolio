@@ -1,28 +1,41 @@
 "use client";
 
 import React from "react";
-import { cn } from "@/utils";
 
+import { Action } from "../Action";
 import { IHeaderLinkProps } from "./types";
-import { LinkButton } from "../LinkButton";
+
+const targetId = (url?: string | null) => url?.split("#")[1];
 
 export const HeaderLink: React.FC<IHeaderLinkProps> = ({
   children,
   className,
   link,
-  ...rest
+  onNavigate,
 }) => {
+  const url =
+    "url" in link.internal_link ? link.internal_link.url : undefined;
+
+  const handleClick = () => {
+    onNavigate?.();
+
+    const id = targetId(url);
+    if (!id) return;
+
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.focus({ preventScroll: true });
+    });
+  };
+
   return (
-    <LinkButton
-      {...rest}
+    <Action
+      variant="nav"
       field={link.internal_link}
-      target="_self"
-      className={cn(
-        "px-6 py-4 text-2xl font-medium text-center lg:text-base !text-primary-60 hover:text-primary-50 active:text-primary-40",
-        className
-      )}
+      external={false}
+      onClick={handleClick}
+      className={className}
     >
       {children}
-    </LinkButton>
+    </Action>
   );
 };

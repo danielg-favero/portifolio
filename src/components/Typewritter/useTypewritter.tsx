@@ -1,79 +1,57 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-enum LoopState {
-  FORWARD,
-  BACKWARD,
-}
+type Direction = "forward" | "backward";
 
 interface UseTypewritterParams {
   text: string;
   delay?: number;
   infinite?: boolean;
+  paused?: boolean;
+  pauseDelay?: number;
+  onCycleComplete?: () => void;
 }
 
 export const useTypewritter = ({
   text,
-  delay,
-  infinite,
+  delay = 100,
+  infinite = true,
+  paused = false,
+  pauseDelay = 0,
+  onCycleComplete,
 }: UseTypewritterParams) => {
-  const [currentText, setCurrentText] = useState("");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [loopState, setLoopState] = useState<LoopState>(LoopState.FORWARD);
+  const [length, setLength] = useState(0);
+  const [direction, setDirection] = useState<Direction>("forward");
 
-  const isAtWordBeginning = (index: number) => {
-    return index === 0;
-  };
-
-  const isAtWordEnd = (text: string, index: number) => {
-    return text.length === index;
-  };
-
-  const forwardText = (
-    fullText: string,
-    currentText: string,
-    index: number
-  ): [string, number] => {
-    if (isAtWordEnd(fullText, index)) return [currentText, index];
-
-    return [currentText + fullText[index], index + 1];
-  };
-
-  const backwardText = (
-    currentText: string,
-    index: number
-  ): [string, number] => {
-    if (isAtWordBeginning(index)) return [currentText, index];
-
-    return [currentText.slice(0, -1), index - 1];
-  };
+  const onCycleCompleteRef = useRef(onCycleComplete);
+  onCycleCompleteRef.current = onCycleComplete;
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (loopState === LoopState.FORWARD) {
-        const [newText, newIndex] = forwardText(
-          text,
-          currentText,
-          currentIndex
-        );
-        setCurrentText(newText);
-        setCurrentIndex(newIndex);
+    if (paused) return;
 
-        if (isAtWordEnd(text, newIndex)) {
-          setLoopState(LoopState.BACKWARD);
-        }
-      } else if (infinite && loopState === LoopState.BACKWARD) {
-        const [newText, newIndex] = backwardText(currentText, currentIndex);
-        setCurrentText(newText);
-        setCurrentIndex(newIndex);
+    let wait = delay;
+    let step: () => void;
 
-        if (isAtWordBeginning(newIndex)) {
-          setLoopState(LoopState.FORWARD);
-        }
+    if (direction === "forward") {
+      if (length < text.length) {
+        step = () => setLength((current) => current + 1);
+      } else {
+        if (!infinite) return;
+        wait = pauseDelay || delay;
+        step = () => setDirection("backward");
       }
-    }, delay);
+    } else if (length > 0) {
+      step = () => setLength((current) => current - 1);
+    } else {
+      step = () => {
+        setDirection("forward");
+        onCycleCompleteRef.current?.();
+      };
+    }
+
+    const timeout = setTimeout(step, wait);
 
     return () => clearTimeout(timeout);
-  }, [currentIndex, delay, infinite, text, loopState]);
+  }, [length, direction, text, delay, infinite, paused, pauseDelay]);
 
-  return currentText;
+  return text.slice(0, length);
 };

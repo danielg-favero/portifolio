@@ -1,4 +1,3 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,6 +7,18 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        caption: ['var(--text-caption)', { lineHeight: '1.4' }],
+        'body-sm': ['var(--text-body-sm)', { lineHeight: '1.5' }],
+        body: ['var(--text-body)', { lineHeight: '1.6' }],
+        'title-sm': ['var(--text-title-sm)', { lineHeight: '1.3' }],
+        title: ['var(--text-title)', { lineHeight: '1.25' }],
+        display: ['var(--text-display)', { lineHeight: '1.1' }],
+      },
+      transitionDuration: {
+        fast: '150ms',
+        base: '300ms',
+      },
       animation: {
         typewriter: 'typewriter 2s steps(11) forwards',
         caret: 'typewriter 2s steps(11) forwards, blink 1s steps(11) infinite 2s',
@@ -55,7 +66,32 @@ module.exports = {
       },
       neutral: {
         100: '#FEFEFE'
-      }
+      },
+      surface: {
+        base: '#0B0A14',
+        alt: '#0F0E1D',
+        raised: '#181635',
+        strong: '#29255A',
+      },
+      content: {
+        primary: '#FEFEFE',
+        secondary: '#9A94E0',
+        accent: '#A57CFF',
+        display: '#6A26FC',
+      },
+      action: {
+        bg: '#6219FF',
+        hover: '#6A26FC',
+        active: '#423B9C',
+        fg: '#FEFEFE',
+      },
+      focus: '#B392FF',
+      decor: {
+        rail: '#29255A',
+        railActive: '#6219FF',
+      },
+      transparent: 'transparent',
+      current: 'currentColor',
     },
     fontFamily: {
       sans: ['Poppins']

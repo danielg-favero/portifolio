@@ -1,5 +1,4 @@
-import { LinkProps } from "next/link";
-import { AnchorHTMLAttributes, HTMLAttributes, PropsWithChildren } from "react";
+import { PropsWithChildren } from "react";
 
 import {
   PageHeaderDocumentDataLinksItem,
@@ -9,4 +8,5 @@ import {
 export interface IHeaderLinkProps extends PropsWithChildren {
   link: Simplify<PageHeaderDocumentDataLinksItem>;
   className?: string;
+  onNavigate?: () => void;
 }

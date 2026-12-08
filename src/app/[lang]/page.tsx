@@ -1,39 +1,62 @@
 import { cache } from "react";
+import { SliceZone } from "@prismicio/react";
 
 import { Header } from "@/components";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { repositoryName } from "@/prismicio";
+import { createClient } from "@/prismicio";
 import { components } from "@/slices";
-import { AvailableLocales, Locales } from "@/types";
+import { Locales, SliceContext } from "@/types";
 import { getLocales } from "@/utils";
-import { createClient } from "@prismicio/client";
-import { SliceZone } from "@prismicio/react";
+import { getAllUiLabels, getUiLabels } from "@/utils/getUiLabels";
 
-const client = createClient(repositoryName);
-
-const getHome = (lang: AvailableLocales) =>
-  cache(async () => await client.getSingle("homepage", { lang }));
-const getHeader = (lang: AvailableLocales) =>
-  cache(async () => await client.getSingle("page_header", { lang }));
+const getHome = cache(async (lang: string) =>
+  createClient().getSingle("homepage", { lang })
+);
+const getHeader = cache(async (lang: string) =>
+  createClient().getSingle("page_header", { lang })
+);
 
 export default async function Home({
   params: { lang },
 }: {
-  params: { lang: AvailableLocales };
+  params: { lang: string };
 }) {
-  const getLocatedHome = getHome(lang);
-  const getLocatedHeader = getHeader(lang);
+  const [home, header, labels, allLabels] = await Promise.all([
+    getHome(lang),
+    getHeader(lang),
+    getUiLabels(lang),
+    getAllUiLabels(),
+  ]);
 
-  const home = await getLocatedHome();
-  const header = await getLocatedHeader();
+  const locales = (await getLocales(home, createClient())) as Locales[];
+  const languageNames = Object.fromEntries(
+    Object.entries(allLabels).map(([id, data]) => [id, data.language_name])
+  );
 
-  const locales = (await getLocales(home, client)) as Locales[];
+  const context: SliceContext = { labels, lang };
 
   return (
     <>
-      <LanguageSwitcher locales={locales} />
-      <Header links={header.data.links} />
-      <SliceZone slices={home.data.slices} components={components} />;
+      <header className="w-full">
+        <LanguageSwitcher
+          locales={locales}
+          currentLang={lang}
+          languageNames={languageNames}
+          label={labels.language_label}
+        />
+        <Header links={header.data.links} />
+      </header>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="w-full outline-none [&>section:nth-child(odd)]:bg-surface-base [&>section:nth-child(even)]:bg-surface-alt"
+      >
+        <SliceZone
+          slices={home.data.slices}
+          components={components}
+          context={context}
+        />
+      </main>
     </>
   );
 }

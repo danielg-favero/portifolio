@@ -1,11 +1,7 @@
-import { LinkField } from "@prismicio/client";
-import { ButtonHTMLAttributes, DetailedHTMLProps } from "react";
+import type { LinkField } from "@prismicio/client";
 
-export interface ILinkButtonProps
-  extends DetailedHTMLProps<
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    HTMLButtonElement
-  > {
+import type { ActionLinkProps } from "../Action/types";
+
+export interface ILinkButtonProps extends Omit<ActionLinkProps, "variant"> {
   field: LinkField;
-  target?: string;
 }

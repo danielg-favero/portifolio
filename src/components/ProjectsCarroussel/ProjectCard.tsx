@@ -1,114 +1,123 @@
-import { Tooltip } from "react-tooltip";
-import { useState } from "react";
+"use client";
 
+import { useId, useState } from "react";
+import { asText, isFilled } from "@prismicio/client";
+
+import { formatLabel } from "@/utils";
+
+import { Action } from "../Action";
 import { Badge } from "../Badge";
-import { Icon } from "../Icon";
+import { Icon, IconKeys } from "../Icon";
 import { LinkButton } from "../LinkButton";
-import { Image, RichText } from "../prismic";
+import { PrismicImage, RichText } from "../prismic";
+import { useUiLabels } from "../UiLabelsProvider";
 
 import { ProjectsSliceDefaultItem, Simplify } from "../../../prismicio-types";
-import { asHTML, asText, RichTextField } from "@prismicio/client";
+
+const MAX_DISPLAY_TAGS = 2;
+const SUMMARY_LIMIT = 200;
+
+const splitTags = (tags?: string | null) =>
+  (tags ?? "")
+    .split(/,\s*/)
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+
+const summarize = (text: string) =>
+  text.length <= SUMMARY_LIMIT ? text : `${text.slice(0, SUMMARY_LIMIT)}…`;
 
 export const ProjectCard: React.FC<Simplify<ProjectsSliceDefaultItem>> = (
   project
 ) => {
-  const [showMore, setShowMore] = useState(false);
+  const { labels } = useUiLabels();
+  const id = useId();
+  const tagsId = `${id}-tags`;
+  const descriptionId = `${id}-description`;
 
-  const getProjectTags = (tags?: string, maxDisplayTags = 2) => {
-    if (!tags)
-      return {
-        tagsToDisplay: [],
-        tagsToHide: [],
-      };
+  const [showAllTags, setShowAllTags] = useState(false);
+  const [showFullDescription, setShowFullDescription] = useState(false);
 
-    const tagsToDisplay = tags.split(", ").slice(0, maxDisplayTags);
-    const tagsToHide =
-      tags.split(", ").slice(maxDisplayTags, tags.length - 1) || [];
+  const tags = splitTags(project.tags);
+  const tagsToDisplay = tags.slice(0, MAX_DISPLAY_TAGS);
+  const tagsToHide = tags.slice(MAX_DISPLAY_TAGS);
+  const visibleTags = showAllTags ? tags : tagsToDisplay;
 
-    return {
-      tagsToDisplay,
-      tagsToHide,
-    };
-  };
+  const description = asText(project.description);
+  const summary = summarize(description);
+  const isSummarized = summary.length < description.length;
 
-  const summarizeDescription = (description?: string, limit = 200) => {
-    if (!description) return "";
-    if (description.length <= limit) return description || "";
-
-    return `${description.slice(0, limit)}...`;
-  };
-
-  const toggleShowMore = () => {
-    setShowMore((prev) => !prev);
-  };
-
-  const { tagsToDisplay, tagsToHide } = getProjectTags(
-    project.tags?.toString()
-  );
-
-  const descriptionStr = asText(project.description);
-  const summarizedDescription = summarizeDescription(descriptionStr);
-  const isSummarized = summarizedDescription.length < descriptionStr.length;
+  const links = (
+    [
+    { field: project.github_link, icon: "github", label: labels.link_github },
+    { field: project.project_link, icon: "send", label: labels.link_website },
+    { field: project.article_link, icon: "graduation-cap", label: labels.link_paper },
+    { field: project.video_link, icon: "play", label: labels.link_video },
+    ] as { field: typeof project.github_link; icon: IconKeys; label: string }[]
+  ).filter(({ field }) => isFilled.link(field));
 
   return (
-    <div className="max-w-[288px] lg:max-w-md flex flex-col h-full">
-      <Image field={project.image} className="object-cover aspect-video" />
-      <div className="flex flex-col justify-between gap-8 p-6 pb-10 bg-primary-80 h-full">
+    <article className="w-full max-w-md flex flex-col h-full">
+      <PrismicImage field={project.image} className="object-cover aspect-video w-full" />
+      <div className="flex flex-col justify-between gap-8 p-6 pb-10 bg-surface-raised h-full">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <RichText field={project.title} className="!font-medium" />
-            <div className="flex gap-2 items-center flex-wrap">
-              {tagsToDisplay.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
-                </Badge>
-              ))}
-              <div
-                data-tooltip-id="project-tags-tooltip"
-                data-tooltip-content={tagsToHide.join(", ")}
-              >
-                <Badge variant="secondary">+{tagsToHide.length}</Badge>
+            <RichText field={project.title} className="font-medium" />
+            {tags.length > 0 && (
+              <div className="flex gap-2 items-center flex-wrap">
+                <ul id={tagsId} className="flex gap-2 items-center flex-wrap">
+                  {visibleTags.map((tag) => (
+                    <li key={tag}>
+                      <Badge variant="secondary">{tag}</Badge>
+                    </li>
+                  ))}
+                </ul>
+                {tagsToHide.length > 0 && (
+                  <Action
+                    variant="icon"
+                    aria-expanded={showAllTags}
+                    aria-controls={tagsId}
+                    label={formatLabel(labels.show_more_tags, {
+                      n: tagsToHide.length,
+                    })}
+                    onClick={() => setShowAllTags((current) => !current)}
+                    className="px-4 py-2 lg:px-4 lg:py-2 rounded-full bg-surface-strong text-content-primary hover:text-content-primary hover:bg-action-bg text-caption lg:text-body-sm"
+                  >
+                    {showAllTags ? "−" : `+${tagsToHide.length}`}
+                  </Action>
+                )}
               </div>
-              <Tooltip id="project-tags-tooltip" />
-            </div>
+            )}
           </div>
-          <p className="flex h-full grow font-extralight text-sm lg:text-xl text-neutral-100">
-            {showMore
-              ? asText(project.description)
-              : summarizeDescription(asText(project.description))}
+          <p
+            id={descriptionId}
+            className="flex h-full grow font-light text-body-sm lg:text-body text-content-primary"
+          >
+            {showFullDescription ? description : summary}
           </p>
           {isSummarized && (
-            <button
-              className="text-lg lg:text-xl text-primary-30 cursor-pointer w-fit"
-              onClick={toggleShowMore}
+            <Action
+              variant="icon"
+              aria-expanded={showFullDescription}
+              aria-controls={descriptionId}
+              onClick={() => setShowFullDescription((current) => !current)}
+              className="self-start px-0 py-0 lg:px-0 lg:py-0 text-body-sm font-medium underline underline-offset-4"
             >
-              {showMore ? "-" : "+"}
-            </button>
+              {showFullDescription ? labels.read_less : labels.read_more}
+            </Action>
           )}
         </div>
-        <div className="flex justify-end">
-          {project.github_link.link_type !== "Any" && (
-            <LinkButton field={project.github_link} aria-label="Github">
-              <Icon name="github" />
-            </LinkButton>
-          )}
-          {project.project_link.link_type !== "Any" && (
-            <LinkButton field={project.project_link} aria-label="Website">
-              <Icon name="send" />
-            </LinkButton>
-          )}
-          {project.article_link.link_type !== "Any" && (
-            <LinkButton field={project.article_link} aria-label="Paper">
-              <Icon name="graduation-cap" />
-            </LinkButton>
-          )}
-          {project.video_link.link_type !== "Any" && (
-            <LinkButton field={project.video_link} aria-label="Video">
-              <Icon name="play" />
-            </LinkButton>
-          )}
-        </div>
+        {links.length > 0 && (
+          <ul className="flex justify-end gap-1">
+            {links.map(({ field, icon, label }) => (
+              <li key={icon}>
+                <LinkButton field={field} label={label}>
+                  <Icon name={icon} />
+                </LinkButton>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </div>
+    </article>
   );
 };

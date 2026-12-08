@@ -1,0 +1,191 @@
+{
+  "format": "custom",
+  "id": "ui_labels",
+  "label": "UI Labels",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Geral": {
+      "language_name": {
+        "type": "Text",
+        "config": {
+          "label": "Language Name",
+          "placeholder": "Nome do idioma no próprio idioma (ex.: Português)"
+        }
+      },
+      "language_label": {
+        "type": "Text",
+        "config": {
+          "label": "Language Label",
+          "placeholder": "Rótulo do seletor de idioma"
+        }
+      },
+      "loading": {
+        "type": "Text",
+        "config": {
+          "label": "Loading",
+          "placeholder": "Texto do indicador de carregamento"
+        }
+      }
+    },
+    "Acessibilidade": {
+      "skip_to_content": {
+        "type": "Text",
+        "config": {
+          "label": "Skip To Content",
+          "placeholder": "Link para pular ao conteúdo"
+        }
+      },
+      "opens_in_new_tab": {
+        "type": "Text",
+        "config": {
+          "label": "Opens In New Tab",
+          "placeholder": "Sufixo de links externos"
+        }
+      }
+    },
+    "Navegação": {
+      "nav_label": {
+        "type": "Text",
+        "config": {
+          "label": "Nav Label",
+          "placeholder": "Nome da navegação principal"
+        }
+      },
+      "nav_open": {
+        "type": "Text",
+        "config": {
+          "label": "Nav Open",
+          "placeholder": "Botão que abre o menu mobile"
+        }
+      },
+      "nav_close": {
+        "type": "Text",
+        "config": {
+          "label": "Nav Close",
+          "placeholder": "Botão que fecha o menu mobile"
+        }
+      }
+    },
+    "Hero": {
+      "social_linkedin": {
+        "type": "Text",
+        "config": {
+          "label": "Social LinkedIn",
+          "placeholder": "Nome do link do LinkedIn"
+        }
+      },
+      "social_github": {
+        "type": "Text",
+        "config": {
+          "label": "Social GitHub",
+          "placeholder": "Nome do link do GitHub"
+        }
+      },
+      "social_mail": {
+        "type": "Text",
+        "config": {
+          "label": "Social Mail",
+          "placeholder": "Nome do link de e-mail"
+        }
+      }
+    },
+    "Sobre": {
+      "download_hint": {
+        "type": "Text",
+        "config": {
+          "label": "Download Hint",
+          "placeholder": "Complemento do botão de currículo"
+        }
+      }
+    },
+    "Experiência": {
+      "experience_present": {
+        "type": "Text",
+        "config": {
+          "label": "Experience Present",
+          "placeholder": "Experiência sem data de término"
+        }
+      }
+    },
+    "Projetos": {
+      "projects_carousel_label": {
+        "type": "Text",
+        "config": {
+          "label": "Projects Carousel Label",
+          "placeholder": "Nome do carrossel de projetos"
+        }
+      },
+      "previous_project": {
+        "type": "Text",
+        "config": {
+          "label": "Previous Project",
+          "placeholder": "Botão de projeto anterior"
+        }
+      },
+      "next_project": {
+        "type": "Text",
+        "config": {
+          "label": "Next Project",
+          "placeholder": "Botão de próximo projeto"
+        }
+      },
+      "project_position": {
+        "type": "Text",
+        "config": {
+          "label": "Project Position",
+          "placeholder": "Use {n} e {total}"
+        }
+      },
+      "read_more": {
+        "type": "Text",
+        "config": {
+          "label": "Read More",
+          "placeholder": "Expandir descrição"
+        }
+      },
+      "read_less": {
+        "type": "Text",
+        "config": {
+          "label": "Read Less",
+          "placeholder": "Recolher descrição"
+        }
+      },
+      "show_more_tags": {
+        "type": "Text",
+        "config": {
+          "label": "Show More Tags",
+          "placeholder": "Use {n}"
+        }
+      },
+      "link_github": {
+        "type": "Text",
+        "config": {
+          "label": "Link GitHub",
+          "placeholder": "Link do código"
+        }
+      },
+      "link_website": {
+        "type": "Text",
+        "config": {
+          "label": "Link Website",
+          "placeholder": "Link do site"
+        }
+      },
+      "link_paper": {
+        "type": "Text",
+        "config": {
+          "label": "Link Paper",
+          "placeholder": "Link do artigo"
+        }
+      },
+      "link_video": {
+        "type": "Text",
+        "config": {
+          "label": "Link Video",
+          "placeholder": "Link do vídeo"
+        }
+      }
+    }
+  }
+}

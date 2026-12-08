@@ -1,6 +1,3 @@
-import { LinkField } from "@prismicio/client";
-import { ButtonHTMLAttributes, DetailedHTMLProps } from "react";
+import type { ActionWrapperProps } from "../Action/types";
 
-export interface IHexagonButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement> {
-    field?: LinkField
-}
+export type IHexagonButtonProps = ActionWrapperProps;

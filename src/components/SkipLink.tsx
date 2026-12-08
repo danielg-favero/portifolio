@@ -1,0 +1,18 @@
+"use client";
+
+import React from "react";
+
+import { useUiLabels } from "./UiLabelsProvider";
+
+export const SkipLink: React.FC = () => {
+  const { labels } = useUiLabels();
+
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-3 focus:rounded focus:bg-surface-raised focus:text-content-primary focus:text-body"
+    >
+      {labels.skip_to_content}
+    </a>
+  );
+};

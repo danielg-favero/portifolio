@@ -1,19 +1,19 @@
 import { ProjectsCarroussel, Section, SectionTitle } from "@/components";
+import { SliceContext } from "@/types";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `Projects`.
- */
-export type ProjectsProps = SliceComponentProps<Content.ProjectsSlice>;
+export type ProjectsProps = SliceComponentProps<
+  Content.ProjectsSlice,
+  SliceContext
+>;
 
-/**
- * Component for "Projects" Slices.
- */
 const Projects = ({ slice }: ProjectsProps): JSX.Element => {
   return (
-    <Section id="projects">
-      <SectionTitle>{slice.primary.section_title}</SectionTitle>
+    <Section id="projects" titleId="projects-title">
+      <SectionTitle id="projects-title" sectionId="projects">
+        {slice.primary.section_title}
+      </SectionTitle>
       <ProjectsCarroussel projects={slice.items} />
     </Section>
   );

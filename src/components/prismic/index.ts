@@ -1,2 +1,2 @@
-export { Image } from "./Image";
+export { PrismicImage } from "./Image";
 export { RichText } from "./RichText";

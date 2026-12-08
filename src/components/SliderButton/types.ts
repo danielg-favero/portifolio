@@ -1,4 +1,5 @@
-import { ButtonHTMLAttributes, DetailedHTMLProps } from "react";
+import type { ActionButtonProps } from "../Action/types";
 
-export interface ISliderButtonProps extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement> {
+export interface ISliderButtonProps extends Omit<ActionButtonProps, "variant"> {
+  label: string;
 }

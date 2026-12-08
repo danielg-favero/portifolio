@@ -3,6 +3,8 @@
 import { IconBaseProps, IconType } from "react-icons";
 import * as ReactIcons from "react-icons/fa6";
 
+import { cn } from "@/utils";
+
 export type IconKeys =
   | "linkedin"
   | "mail"
@@ -17,7 +19,8 @@ export type IconKeys =
   | "bars"
   | "close"
   | "send"
-  | "play";
+  | "play"
+  | "arrow-up-right";
 
 const iconNames: Record<IconKeys, string> = {
   linkedin: "FaLinkedin",
@@ -34,14 +37,23 @@ const iconNames: Record<IconKeys, string> = {
   close: "FaXmark",
   send: "FaPaperPlane",
   play: "FaPlay",
+  "arrow-up-right": "FaArrowUpRightFromSquare",
 };
 
 interface IconProps extends IconBaseProps {
   name: IconKeys;
 }
 
-export function Icon({ name, ...rest }: IconProps) {
+export function Icon({ name, className, ...rest }: IconProps) {
   // @ts-ignore
   const Component = ReactIcons[iconNames[name]] as IconType;
-  return <Component style={{ fontSize: "1.5rem" }} {...rest} />;
+
+  return (
+    <Component
+      aria-hidden="true"
+      focusable="false"
+      {...rest}
+      className={cn("h-6 w-6 shrink-0", className)}
+    />
+  );
 }

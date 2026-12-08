@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-prismic-labels.mjs",
     "build": "rm -rf .next/cache/fetch-cache && next build",
     "start": "next start",
     "lint": "next lint",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:labels": "node scripts/check-prismic-labels.mjs",
     "slicemachine": "start-slicemachine"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@next/font": "^13.4.12",
     "@prismicio/client": "^7.1.0",
     "@prismicio/next": "^1.3.3",
     "@prismicio/react": "^2.7.1",
@@ -31,7 +33,6 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-icons": "^4.10.1",
-    "react-tooltip": "^5.30.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "3.3.3",
     "typescript": "5.1.6"

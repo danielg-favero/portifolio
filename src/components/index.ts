@@ -1,8 +1,8 @@
 import Header, { HeaderLink, IHeaderLinkProps } from "./Header";
 
+export * from "./Action";
 export * from "./Badge";
 export * from "./Button";
-export * from "./Divider";
 export * from "./ExperiencesCarroussel";
 export * from "./Footer";
 export * from "./HexagonButton";
@@ -13,7 +13,10 @@ export * from "./prismic";
 export * from "./ProjectsCarroussel";
 export * from "./Section";
 export * from "./SectionTitle";
+export * from "./SkipLink";
 export * from "./SliderButton";
 export * from "./FadeIn";
 export * from "./Typewritter";
+export * from "./UiLabelsProvider";
+export * from "./VisuallyHidden";
 export { Header, HeaderLink, type IHeaderLinkProps };

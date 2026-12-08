@@ -1,13 +1,10 @@
-.fadein-section {
-    opacity: 0;
-    transform: translate(0, 50%);
-    visibility: hidden;
+@media (prefers-reduced-motion: no-preference) {
+  .fadein {
     transition: opacity 300ms ease-out, transform 300ms ease-out;
-    will-change: opacity, visibility;
+  }
 }
 
-.fadein-visible-section {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
+.fadein-pending {
+  opacity: 0;
+  transform: translateY(24px);
 }

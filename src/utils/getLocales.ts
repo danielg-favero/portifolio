@@ -1,5 +1,3 @@
-// ./src/utils/getLocales.ts
-
 import { Client, Content } from "@prismicio/client";
 
 export async function getLocales(

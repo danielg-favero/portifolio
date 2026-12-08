@@ -11,9 +11,6 @@ export async function GET(request: NextRequest) {
   const token = searchParams.get("token");
   const documentId = searchParams.get("documentId");
 
-  // Only a real Prismic preview session may switch on draft mode.
-  // redirectToPreviewURL resolves the document with this token as the ref
-  // (throwing on an unknown ref) before it enables draft mode.
   if (!token || !documentId || !token.startsWith(PREVIEW_TOKEN_PREFIX)) {
     redirect("/");
   }

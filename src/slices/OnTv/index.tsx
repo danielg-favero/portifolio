@@ -1,52 +1,66 @@
 import {
   Badge,
   FadeIn,
-  Image,
+  PrismicImage,
   RichText,
   Section,
   SectionTitle,
 } from "@/components";
-import { Content } from "@prismicio/client";
+import { SliceContext } from "@/types";
+import { asText, Content, isFilled } from "@prismicio/client";
 import { PrismicLink, SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `OnTv`.
- */
-export type OnTvProps = SliceComponentProps<Content.OnTvSlice>;
+export type OnTvProps = SliceComponentProps<Content.OnTvSlice, SliceContext>;
 
-/**
- * Component for "OnTv" Slices.
- */
-const OnTv = ({ slice }: OnTvProps): JSX.Element => {
+const OnTv = ({ slice, context }: OnTvProps): JSX.Element => {
+  const { labels } = context;
+
   return (
-    <Section id="midia">
-      <SectionTitle>{slice.primary.section_title}</SectionTitle>
-      <div className="flex gap-16 lg:gap-10 flex-wrap ">
-        {slice.items.map((item, index) => (
-          <FadeIn key={index}>
-            <PrismicLink field={item.link}>
-              <div className="w-full lg:w-[400px] h-full max-w-md flex flex-col bg-primary-95 hover:scale-105 transition-all active:scale-95 active:opacity-75">
-                <Image
-                  field={item.thumbnail}
-                  className="object-cover aspect-video"
-                />
-                <div
-                  style={{ height: "inherit" }}
-                  className="bg-primary-80 p-5 lg:p-6 flex flex-col gap-4"
+    <Section id="media" titleId="media-title">
+      <SectionTitle id="media-title" sectionId="media">
+        {slice.primary.section_title}
+      </SectionTitle>
+      <ul className="flex gap-16 lg:gap-10 flex-wrap">
+        {slice.items.map((item, index) => {
+          const title = asText(item.post_title);
+
+          if (!isFilled.link(item.link)) return null;
+
+          return (
+            <li key={index} className="w-full sm:max-w-md">
+              <FadeIn>
+                <PrismicLink
+                  field={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    labels.opens_in_new_tab
+                      ? `${title} ${labels.opens_in_new_tab}`
+                      : title
+                  }
+                  className="flex flex-col h-full rounded-sm bg-surface-raised motion-safe:transition-transform motion-safe:duration-fast motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
-                  <RichText
-                    field={item.post_title}
-                    className="font-medium text-xs lg:!text-base break-words"
+                  <PrismicImage
+                    field={item.thumbnail}
+                    className="object-cover aspect-video w-full"
                   />
-                  <Badge size="sm" variant="secondary">
-                    {item.post_type}
-                  </Badge>
-                </div>
-              </div>
-            </PrismicLink>
-          </FadeIn>
-        ))}
-      </div>
+                  <div className="p-5 lg:p-6 flex flex-col gap-4 grow">
+                    <RichText
+                      field={item.post_title}
+                      className="text-body-sm font-medium break-words"
+                    />
+                    {item.post_type && (
+                      <Badge size="sm" variant="secondary">
+                        {item.post_type}
+                      </Badge>
+                    )}
+                  </div>
+                </PrismicLink>
+              </FadeIn>
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 };

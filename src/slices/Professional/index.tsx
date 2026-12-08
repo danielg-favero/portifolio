@@ -1,19 +1,23 @@
 import { ExperiencesCarroussel, Section, SectionTitle } from "@/components";
+import { SliceContext } from "@/types";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `Professional`.
- */
-export type ProfessionalProps = SliceComponentProps<Content.ProfessionalSlice>;
+export type ProfessionalProps = SliceComponentProps<
+  Content.ProfessionalSlice,
+  SliceContext
+>;
 
-/**
- * Component for "Professional" Slices.
- */
 const Professional = ({ slice }: ProfessionalProps): JSX.Element => {
   return (
-    <Section className="pb-20 lg:pb-0" id="experience">
-      <SectionTitle>{slice.primary.section_title}</SectionTitle>
+    <Section
+      className="pb-20 lg:pb-0"
+      id="experience"
+      titleId="experience-title"
+    >
+      <SectionTitle id="experience-title" sectionId="experience">
+        {slice.primary.section_title}
+      </SectionTitle>
       <ExperiencesCarroussel experiences={slice.items} />
     </Section>
   );

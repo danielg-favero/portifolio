@@ -1,37 +1,51 @@
 "use client";
 
-import { PropsWithChildren, useEffect, useRef, useState } from "react";
+import { PropsWithChildren, useEffect, useRef } from "react";
+
+import { cn } from "@/utils";
 
 import "./styles.css";
 
-export const FadeIn = ({ children }: PropsWithChildren) => {
-  const domRef = useRef<HTMLSelectElement>(null);
+const PENDING = "fadein-pending";
 
-  const [isVisible, setVisible] = useState(false);
+export const FadeIn = ({
+  children,
+  className,
+}: PropsWithChildren<{ className?: string }>) => {
+  const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!domRef.current) return;
+    const element = domRef.current;
+    if (!element) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      if (!domRef.current) return;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isBelowViewport =
+      element.getBoundingClientRect().top > window.innerHeight;
 
-      if (entries[0].isIntersecting) {
-        setVisible(true);
-        observer.unobserve(domRef.current);
-      }
+    if (reduceMotion || !isBelowViewport) return;
+
+    element.classList.add(PENDING);
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      element.classList.remove(PENDING);
+      observer.disconnect();
     });
 
-    observer.observe(domRef.current);
+    observer.observe(element);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      element.classList.remove(PENDING);
+    };
   }, []);
 
   return (
-    <section
-      ref={domRef}
-      className={`fadein-section ${isVisible ? "fadein-visible-section" : ""} h-full`}
-    >
+    <div ref={domRef} className={cn("fadein h-full", className)}>
       {children}
-    </section>
+    </div>
   );
 };
