@@ -17,7 +17,7 @@ export type AboutProps = SliceComponentProps<Content.AboutSlice, SliceContext>;
 
 const About = ({ slice, context }: AboutProps): JSX.Element => {
   return (
-    <Section id="about" titleId="about-title">
+    <Section id="about" titleId="about-title" background="about">
       <SectionTitle id="about-title" sectionId="about">
         {slice.primary.section_title}
       </SectionTitle>

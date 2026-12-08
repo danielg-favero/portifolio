@@ -12,6 +12,7 @@ export * from "./LinkButton";
 export * from "./prismic";
 export * from "./ProjectsCarroussel";
 export * from "./Section";
+export * from "./SectionBackground";
 export * from "./SectionTitle";
 export * from "./SkipLink";
 export * from "./SliderButton";

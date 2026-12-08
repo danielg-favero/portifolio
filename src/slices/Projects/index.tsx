@@ -10,7 +10,7 @@ export type ProjectsProps = SliceComponentProps<
 
 const Projects = ({ slice }: ProjectsProps): JSX.Element => {
   return (
-    <Section id="projects" titleId="projects-title">
+    <Section id="projects" titleId="projects-title" background="projects">
       <SectionTitle id="projects-title" sectionId="projects">
         {slice.primary.section_title}
       </SectionTitle>

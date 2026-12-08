@@ -36,6 +36,7 @@ const Hero = ({ slice, context }: HeroProps): JSX.Element => {
     <Section
       id="hero"
       titleId="hero-title"
+      background="hero"
       className="min-h-[100svh] flex flex-col items-center justify-center relative pt-24"
     >
       <div className="flex flex-col justify-center items-center gap-14">

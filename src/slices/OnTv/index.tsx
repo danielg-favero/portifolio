@@ -16,7 +16,7 @@ const OnTv = ({ slice, context }: OnTvProps): JSX.Element => {
   const { labels } = context;
 
   return (
-    <Section id="media" titleId="media-title">
+    <Section id="media" titleId="media-title" background="media">
       <SectionTitle id="media-title" sectionId="media">
         {slice.primary.section_title}
       </SectionTitle>

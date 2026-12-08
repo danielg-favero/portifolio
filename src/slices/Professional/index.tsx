@@ -14,6 +14,7 @@ const Professional = ({ slice }: ProfessionalProps): JSX.Element => {
       className="pb-20 lg:pb-0"
       id="experience"
       titleId="experience-title"
+      background="experience"
     >
       <SectionTitle id="experience-title" sectionId="experience">
         {slice.primary.section_title}

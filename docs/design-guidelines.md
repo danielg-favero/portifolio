@@ -102,6 +102,13 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 
 - `<a href="#main-content">` com `skip_to_content`; primeiro elemento focável; aparece ao receber foco.
 
+### SectionBackground — `src/components/SectionBackground`
+
+- Fundo decorativo animado (brilhos, formas, partículas). Ligado pela prop `background` da `Section`, que o põe como filho direto do `<section>` e aplica `relative isolate`. Não acrescente `overflow-hidden` à seção (a raiz do fundo já recorta, com `overflow: clip`).
+- Presets: `hero` (completo, zona calma), `about` e `experience` (completo e atenuado), `projects` e `media` (só formas). Formas: triângulo, círculo e hexágono, nos estilos preenchido, contornado e tracejado.
+- Ajustes visuais só em `presets.ts`, dentro dos limites de `specs/002-hero-background-animation/data-model.md`. Mudou intensidade ou opacidade máxima? Atualize `scripts/check-contrast.mjs` e rode `yarn check:contrast`.
+- Partículas usam um canvas do tamanho da viewport, `sticky` dentro da seção; seções altas não criam canvas gigante.
+
 ### Section / SectionTitle
 
 - `Section` exige `id` (âncora estável em inglês: `hero`, `about`, `experience`, `projects`, `media`) e `titleId`; renderiza `<section aria-labelledby tabIndex={-1}>` com `scroll-mt-8`.
@@ -116,6 +123,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 - O título é o único `h1` (`content-display`).
 - Descrição: texto completo em `VisuallyHidden`; parte animada e cursor `aria-hidden`; sem botão de pausa (decisão do dono, ver Exceções). Sem JavaScript ou com movimento reduzido: descrições estáticas separadas por " · ".
 - Sociais: `HexagonButton` com nome `social_{linkedin,github,mail}` + `opens_in_new_tab`, em `<ul>`.
+- Fundo animado: `background="hero"` na `Section` (ver SectionBackground).
 
 ### About / InfoCard
 
@@ -157,6 +165,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 
 - Animação nunca é a única forma de ver um conteúdo.
 - Animação contínua por mais de 5 s precisa de controle de pausa.
+- Fundos decorativos animados: `aria-hidden`, `pointer-events: none`, cores por tokens, estáticos com movimento reduzido e pausados fora da tela, dissolvidos nas bordas da seção. Contraste garantido por construção: na Hero, máscara de zona calma atrás do conteúdo central; em seções com conteúdo em largura total, atenuação por camada e **sem o tom `content.accent`** (o tipo do preset recusa). `yarn check:contrast` cobre os pares compostos sobre `surface.base` e `surface.alt`.
 - Com `prefers-reduced-motion: reduce`: sem fade-in, digitação, escala no hover, rolagem suave ou transição de carrossel.
 
 ## Textos e idiomas
@@ -186,6 +195,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 | Onde | Exceção | Justificativa |
 |---|---|---|
 | Typewriter do Hero sem pausa | A animação em loop não tem controle de pausa (WCAG 2.2.2 pede um) | Decisão do dono por estética. Mitigação: o texto completo fica em `VisuallyHidden`, a animação é `aria-hidden` e quem usa movimento reduzido vê texto estático. |
+| Fundos animados das seções sem pausa (Hero, Sobre Mim, Experiência, Projetos, Na Mídia) | Animação decorativa contínua sem controle de pausa (WCAG 2.2.2 pede um) | Decisão do dono por estética (2026-12-08). Mitigação: fundo `aria-hidden` e sem informação; estático com movimento reduzido; cada seção pausa fora da tela; zona calma (Hero) e atenuação por camada (demais) garantem o contraste do conteúdo. |
 | Botão `+N` das tags | Texto visível `+N`, nome acessível `show_more_tags` ("Mostrar mais N tecnologias") | O texto visível sozinho não é descritivo; o nome acessível contém o número exibido. |
 | Link social de e-mail | `mailto:` também é marcado como externo (nova aba) | Mantém um único comportamento para os links sociais, como antes. |
 | `Footer` | Texto de copyright fixo no código | É conteúdo do autor, não rótulo de interface; mover para o Prismic fica para uma próxima mudança de conteúdo. |
