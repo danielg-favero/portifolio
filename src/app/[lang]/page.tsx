@@ -1,16 +1,19 @@
 import { cache } from "react";
 import { SliceZone } from "@prismicio/react";
 
-import { Header } from "@/components";
+import { Footer, Header } from "@/components";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 import { Locales, SliceContext } from "@/types";
-import { getLocales } from "@/utils";
+import { getLocales, PROJECT_CARD_FIELDS } from "@/utils";
 import { getAllUiLabels, getUiLabels } from "@/utils/getUiLabels";
 
 const getHome = cache(async (lang: string) =>
-  createClient().getSingle("homepage", { lang })
+  createClient().getSingle("homepage", {
+    lang,
+    fetchLinks: PROJECT_CARD_FIELDS,
+  })
 );
 const getHeader = cache(async (lang: string) =>
   createClient().getSingle("page_header", { lang })
@@ -57,6 +60,7 @@ export default async function Home({
           context={context}
         />
       </main>
+      <Footer />
     </>
   );
 }

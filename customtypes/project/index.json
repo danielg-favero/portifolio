@@ -1,0 +1,47 @@
+{
+  "id": "project",
+  "label": "Project",
+  "repeatable": true,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "uid": { "type": "UID", "config": { "label": "Slug (URL)" } },
+      "title": { "type": "Text", "config": { "label": "Title", "placeholder": "" } },
+      "brief": { "type": "Text", "config": { "label": "Brief (card, ≤ 160)", "placeholder": "" } },
+      "description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Description",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+        }
+      },
+      "image": { "type": "Image", "config": { "label": "Featured image", "constraint": {}, "thumbnails": [] } },
+      "tags": { "type": "Text", "config": { "label": "Tags (comma separated)", "placeholder": "" } },
+      "github_link": { "type": "Link", "config": { "label": "GitHub Link", "placeholder": "", "select": null } },
+      "project_link": { "type": "Link", "config": { "label": "Project Link", "placeholder": "", "select": null } },
+      "article_link": { "type": "Link", "config": { "label": "Article Link", "placeholder": "", "select": null } },
+      "video_link": { "type": "Link", "config": { "label": "Video Link", "placeholder": "", "select": null } }
+    },
+    "Gallery": {
+      "gallery": {
+        "type": "Group",
+        "config": {
+          "label": "Gallery",
+          "repeat": true,
+          "fields": {
+            "image": { "type": "Image", "config": { "label": "Image / video poster", "constraint": {}, "thumbnails": [] } },
+            "video_file": { "type": "Link", "config": { "label": "Video file (mp4/webm)", "placeholder": "", "select": "media" } },
+            "video_embed": { "type": "Embed", "config": { "label": "Video embed (YouTube/Vimeo)", "placeholder": "" } }
+          }
+        }
+      }
+    },
+    "SEO": {
+      "meta_title": { "type": "Text", "config": { "label": "Meta Title", "placeholder": "" } },
+      "meta_description": { "type": "Text", "config": { "label": "Meta Description", "placeholder": "" } }
+    }
+  }
+}

@@ -109,55 +109,6 @@
       }
     },
     "Projetos": {
-      "projects_carousel_label": {
-        "type": "Text",
-        "config": {
-          "label": "Projects Carousel Label",
-          "placeholder": "Nome do carrossel de projetos"
-        }
-      },
-      "previous_project": {
-        "type": "Text",
-        "config": {
-          "label": "Previous Project",
-          "placeholder": "Botão de projeto anterior"
-        }
-      },
-      "next_project": {
-        "type": "Text",
-        "config": {
-          "label": "Next Project",
-          "placeholder": "Botão de próximo projeto"
-        }
-      },
-      "project_position": {
-        "type": "Text",
-        "config": {
-          "label": "Project Position",
-          "placeholder": "Use {n} e {total}"
-        }
-      },
-      "read_more": {
-        "type": "Text",
-        "config": {
-          "label": "Read More",
-          "placeholder": "Expandir descrição"
-        }
-      },
-      "read_less": {
-        "type": "Text",
-        "config": {
-          "label": "Read Less",
-          "placeholder": "Recolher descrição"
-        }
-      },
-      "show_more_tags": {
-        "type": "Text",
-        "config": {
-          "label": "Show More Tags",
-          "placeholder": "Use {n}"
-        }
-      },
       "link_github": {
         "type": "Text",
         "config": {
@@ -184,6 +135,97 @@
         "config": {
           "label": "Link Video",
           "placeholder": "Link do vídeo"
+        }
+      },
+      "show_more_projects": {
+        "type": "Text",
+        "config": {
+          "label": "Show More Projects",
+          "placeholder": "Botão que expande a grade"
+        }
+      },
+      "show_less_projects": {
+        "type": "Text",
+        "config": {
+          "label": "Show Less Projects",
+          "placeholder": "Botão que recolhe a grade"
+        }
+      },
+      "back_to_home": {
+        "type": "Text",
+        "config": {
+          "label": "Back To Home",
+          "placeholder": "Link de volta ao início na página do projeto"
+        }
+      },
+      "project_gallery_label": {
+        "type": "Text",
+        "config": {
+          "label": "Project Gallery Label",
+          "placeholder": "Nome da galeria do projeto"
+        }
+      },
+      "project_gallery_item": {
+        "type": "Text",
+        "config": {
+          "label": "Project Gallery Item",
+          "placeholder": "Use {n} e {total}"
+        }
+      },
+      "play_video": {
+        "type": "Text",
+        "config": {
+          "label": "Play Video",
+          "placeholder": "Botão de reproduzir vídeo"
+        }
+      },
+      "project_description_label": {
+        "type": "Text",
+        "config": {
+          "label": "Project Description Label",
+          "placeholder": "Nome da área de descrição"
+        }
+      },
+      "not_found_title": {
+        "type": "Text",
+        "config": {
+          "label": "Not Found Title",
+          "placeholder": "Título da página de projeto não encontrado"
+        }
+      },
+      "not_found_description": {
+        "type": "Text",
+        "config": {
+          "label": "Not Found Description",
+          "placeholder": "Texto da página de projeto não encontrado"
+        }
+      },
+      "view_repository": {
+        "type": "Text",
+        "config": {
+          "label": "View Repository",
+          "placeholder": "Link do código (texto visível)"
+        }
+      },
+      "view_project": {
+        "type": "Text",
+        "config": {
+          "label": "View Project",
+          "placeholder": "Link do site (texto visível)"
+        }
+      },
+      "view_article": {
+        "type": "Text",
+        "config": {
+          "label": "View Article",
+          "placeholder": "Link do artigo (texto visível)"
+        }
+      },
+      "view_video": {
+        "type": "Text",
+        "config": {
+          "label": "View Video",
+          "placeholder": "Link do vídeo (texto visível)"
         }
       }
     }

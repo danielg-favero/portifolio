@@ -9,6 +9,7 @@ interface LanguageSwitcherProps {
   currentLang: string;
   languageNames: Record<string, string>;
   label: string;
+  className?: string;
 }
 
 const localeFlags = [
@@ -21,13 +22,14 @@ export const LanguageSwitcher = ({
   currentLang,
   languageNames,
   label,
+  className,
 }: LanguageSwitcherProps) => (
   <nav
     aria-label={label}
-    className="absolute z-10 top-2 left-2 lg:top-6 lg:left-6"
+    className={cn("absolute z-10 top-2 left-2 lg:top-6 lg:left-6", className)}
   >
     <ul className="flex flex-wrap items-center gap-1">
-      {locales.map(({ lang }) => {
+      {locales.map(({ lang, url }) => {
         const isCurrent = lang === currentLang;
         const htmlLang = toHtmlLang(lang);
         const locale = localeFlags.find(({ value }) => value === lang);
@@ -35,7 +37,7 @@ export const LanguageSwitcher = ({
         return (
           <li key={lang}>
             <Link
-              href={`/${lang}`}
+              href={`/${url}`}
               lang={htmlLang}
               hrefLang={htmlLang}
               aria-current={isCurrent ? "true" : undefined}

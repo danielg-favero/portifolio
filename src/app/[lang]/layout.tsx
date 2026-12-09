@@ -2,7 +2,7 @@ import { Poppins } from "next/font/google";
 import { Metadata } from "next";
 import { isFilled } from "@prismicio/client";
 
-import { Footer, SkipLink, UiLabelsProvider } from "@/components";
+import { SkipLink, UiLabelsProvider } from "@/components";
 import { createClient } from "@/prismicio";
 import { cn, toHtmlLang } from "@/utils";
 import { getUiLabels } from "@/utils/getUiLabels";
@@ -67,7 +67,6 @@ export default async function RootLayout({
         <UiLabelsProvider labels={labels} lang={lang}>
           <SkipLink />
           {children}
-          <Footer />
         </UiLabelsProvider>
       </body>
     </html>

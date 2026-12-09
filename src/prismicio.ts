@@ -10,6 +10,10 @@ const routes: prismic.ClientConfig["routes"] = [
     uid: "home",
     path: "/:lang?",
   },
+  {
+    type: "project",
+    path: "/:lang/projects/:uid",
+  },
 ];
 
 export const createClient = (config: prismicNext.CreateClientConfig = {}) => {

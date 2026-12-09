@@ -14,8 +14,7 @@ const fields = Object.values(customType.json).flatMap((tab) =>
 );
 
 const requiredPlaceholders = {
-  project_position: ["{n}", "{total}"],
-  show_more_tags: ["{n}"],
+  project_gallery_item: ["{n}", "{total}"],
 };
 
 const client = createClient(repositoryName);
@@ -57,7 +56,8 @@ if (problems.length > 0) {
   console.error("ui_labels check failed:\n" + problems.map((p) => `  - ${p}`).join("\n"));
   console.error(
     "\nPublish a complete ui_labels document per language in Prismic " +
-      "(see specs/001-ux-a11y-design-system/contracts/prismic-ui-labels.md)."
+      "(see specs/001-ux-a11y-design-system/contracts/prismic-ui-labels.md and " +
+      "specs/003-projects-grid-detail/contracts/ui-labels-delta.md)."
   );
   process.exit(1);
 }

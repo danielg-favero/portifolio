@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        card: { raw: '(min-width: 420px)' },
+        desk: { raw: '(min-width: 1024px) and (min-height: 700px)' },
+      },
       fontSize: {
         caption: ['var(--text-caption)', { lineHeight: '1.4' }],
         'body-sm': ['var(--text-body-sm)', { lineHeight: '1.5' }],

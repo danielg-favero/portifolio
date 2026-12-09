@@ -134,10 +134,23 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 
 - `<ol>` cronológica; período com `<time dateTime>` em `content-secondary`, formatado por `Intl.DateTimeFormat` no idioma da página (sem fim → `experience_present`); tags em `<ul>` de `Badge`; trilho e hexágono `aria-hidden`.
 
-### ProjectsCarroussel / ProjectCard
+### ProjectsGrid / ProjectCard — `src/components/ProjectsGrid`, `src/components/ProjectCard`
 
-- Carrossel: `<section aria-roledescription="carousel" aria-label={projects_carousel_label}>`; cada slide `role="group" aria-roledescription="slide"` com `project_position`; botões anterior/próximo em todas as larguras (ocultos se houver um só projeto), desabilitados nas pontas; região `aria-live="polite"` anuncia a posição depois que o carrossel se move; foco num slide fora da tela o traz para a vista (`watchFocus` do Embla); com movimento reduzido a transição é instantânea.
-- Cartão: `<article>`; até 2 tags visíveis e botão `+N` (nome `show_more_tags`, `aria-expanded`) só quando N > 0; descrição longa com botão `read_more`/`read_less` (`aria-expanded`, `aria-controls`); links de ícone com `link_{github,website,paper,video}`; sem links, sem barra.
+- Grade: `<ul>` com 1 coluna e 2 a partir de `lg`; cada item em `FadeIn`. Mostra até 6 cards; acima disso, um `Action` primário (`show_more_projects`/`show_less_projects`, `aria-expanded`, `aria-controls` da lista). Ao expandir, o foco vai para o link do 7º card; ao recolher, fica no botão, que rola para a vista (instantâneo com movimento reduzido).
+- Cartão: `<article>` horizontal a partir de 420px (screen `card`), imagem à esquerda (2/5), empilhado abaixo disso. Título `h3` com link "esticado" (`after:absolute after:inset-0`) para `/{lang}/projects/{uid}`: o card inteiro é clicável e o anel de foco é desenhado no `article`. Brief com `line-clamp-3`. Links de ícone (`ProjectLinks`, `link_{github,website,paper,video}`) ficam acima do link esticado (`relative z-10`); sem links, sem barra. Mesma elevação da OnTv (escala 1.05/0.95, só com movimento permitido).
+
+### ProjectGallery — `src/components/ProjectGallery`
+
+- `<section aria-label={project_gallery_label}>` com a mídia em destaque e, com mais de um item, uma faixa de miniaturas (`<button>` com `project_gallery_item` e `aria-current` no ativo; ativo com contorno `action-bg`, inativos com opacidade 70%).
+- Teclado: Tab entra na miniatura em foco (roving tabindex); ←/→/Home/End movem o foco; Enter/Espaço ativa. Trocar de item desmonta o vídeo anterior.
+- Troca automática a cada 10 s, com barra de progresso na miniatura ativa. Pausa enquanto o ponteiro ou o foco estão na galeria e enquanto um vídeo toca (vídeo em arquivo avança ao terminar). Com movimento reduzido não há troca automática. A faixa de miniaturas rola só na horizontal.
+- Vídeo em arquivo: `<video controls preload="metadata">`, sem autoplay. YouTube/Vimeo: pôster + botão `play_video`; o `<iframe>` (youtube-nocookie / player.vimeo) só carrega depois do clique. Hosts fora da allowlist são ignorados.
+
+### Página de projeto — `src/app/[lang]/projects/[uid]`
+
+- Fundo `SectionBackground preset="projects"`; topo com link `back_to_home` (para `/{lang}#projects`) e `LanguageSwitcher`; sem `Footer`. Links do projeto com ícone + texto visível (`ProjectLinks withText`: `view_repository`, `view_project`, `view_article`, `view_video`); nos cards continuam só ícone.
+- Em `desk` (`min-width: 1024px` e `min-height: 700px`): duas colunas (galeria | título, tags, descrição, links) ocupando `100dvh`, sem rolagem da página; a descrição rola sozinha e é focável (`role="region"`, `tabIndex=0`, `project_description_label`). Fora de `desk`: colunas empilhadas e rolagem normal.
+- Documento ausente no idioma → idioma padrão; inexistente → `not-found` com `not_found_title`/`not_found_description`.
 
 ### OnTv (Mídia)
 
@@ -176,7 +189,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
   - título/descrição/imagem da página → `homepage` (`meta_title`, `meta_description`, `meta_image`);
   - rótulos de interface e acessibilidade → custom type singleton **`ui_labels`** (um documento por idioma).
 - Server components recebem os rótulos por `getUiLabels(lang)` (`@/utils/getUiLabels`) ou pelo `context` da `SliceZone` (`SliceContext`); client components usam `useUiLabels()`.
-- Placeholders: `formatLabel(template, { n, total })` substitui `{n}`/`{total}`. Os campos `project_position` (`{n}`, `{total}`) e `show_more_tags` (`{n}`) precisam mantê-los.
+- Placeholders: `formatLabel(template, { n, total })` substitui `{n}`/`{total}`. O campo `project_gallery_item` (`{n}`, `{total}`) precisa mantê-los.
 - `<html lang>`, `hrefLang` e `Intl` usam `toHtmlLang(lang)` (`pt-br` → `pt-BR`); é conversão de formato, não tradução.
 - **Adicionar um rótulo**: crie o campo Key Text em `customtypes/ui_labels/index.json` (Slice Machine), envie o tipo, preencha em todos os idiomas e só então use no código. `yarn check:labels` passa a exigi-lo automaticamente.
 - **Adicionar um idioma**: crie o idioma no Prismic e traduza `homepage`, `page_header` e `ui_labels`. Nenhuma mudança de código.
@@ -184,8 +197,9 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 ## Conteúdo editorial no Prismic
 
 - **Texto alternativo**: obrigatório nas thumbnails de projetos e de mídia (o título ao lado não descreve a imagem). Descreva o que a imagem mostra, em até ~120 caracteres, sem "imagem de". Imagem sem alt é tratada como decorativa (`alt=""`).
-- **Níveis de título**: título do Hero = Heading 1 (único na página); títulos de projetos, empresas e cartões = Heading 3; demais textos = parágrafo. Não use Heading 2 em campos de conteúdo (é o nível dos títulos de seção).
-- **Comprimentos**: `meta_title` ≤ 60 caracteres; `meta_description` ≤ 155; título de projeto/post ≤ 70; descrições de projeto acima de 200 caracteres ganham "ler mais".
+- **Níveis de título**: título do Hero = Heading 1 (único na página); títulos de empresas e cartões = Heading 3; demais textos = parágrafo. Não use Heading 2 em campos de conteúdo (é o nível dos títulos de seção).
+- **Comprimentos**: `meta_title` ≤ 60 caracteres; `meta_description` ≤ 155; título de projeto/post ≤ 70; `brief` de projeto ≤ 160.
+- **Projetos** (tipo `project`): `uid` em minúsculas com hífens (`microred`, `pnld`), igual entre idiomas sempre que possível; título em texto simples (≤ 70); `brief` ≤ 160 (vazio → trecho da descrição); descrição sem headings; alt obrigatório também nas imagens/pôsteres da galeria; vídeos só YouTube/Vimeo (embed) ou arquivo mp4/webm. A ordem na home é a ordem das relações no slice Projetos.
 - **Tags**: separadas por vírgula (`React, Next.js, Prismic`).
 - **Links**: links externos abrem em nova aba e são anunciados como tal; o link "Mídia" do menu aponta para `#media`. Âncoras válidas: `#about`, `#experience`, `#projects`, `#media`.
 - **Campos ausentes**: projeto sem links não mostra a barra de links; experiência sem data de término mostra `experience_present`; post sem link não é exibido; rótulo vazio em `ui_labels` falha o `yarn check:labels` (e avisa no console em desenvolvimento).
@@ -196,7 +210,6 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 |---|---|---|
 | Typewriter do Hero sem pausa | A animação em loop não tem controle de pausa (WCAG 2.2.2 pede um) | Decisão do dono por estética. Mitigação: o texto completo fica em `VisuallyHidden`, a animação é `aria-hidden` e quem usa movimento reduzido vê texto estático. |
 | Fundos animados das seções sem pausa (Hero, Sobre Mim, Experiência, Projetos, Na Mídia) | Animação decorativa contínua sem controle de pausa (WCAG 2.2.2 pede um) | Decisão do dono por estética (2026-12-08). Mitigação: fundo `aria-hidden` e sem informação; estático com movimento reduzido; cada seção pausa fora da tela; zona calma (Hero) e atenuação por camada (demais) garantem o contraste do conteúdo. |
-| Botão `+N` das tags | Texto visível `+N`, nome acessível `show_more_tags` ("Mostrar mais N tecnologias") | O texto visível sozinho não é descritivo; o nome acessível contém o número exibido. |
 | Link social de e-mail | `mailto:` também é marcado como externo (nova aba) | Mantém um único comportamento para os links sociais, como antes. |
 | `Footer` | Texto de copyright fixo no código | É conteúdo do autor, não rótulo de interface; mover para o Prismic fica para uma próxima mudança de conteúdo. |
 | `LanguageSwitcher` | Mapa de bandeiras (emoji) no código | Puramente decorativo (`aria-hidden`); o nome do idioma vem do Prismic. |
