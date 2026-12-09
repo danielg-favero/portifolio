@@ -22,5 +22,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next).*)"],
+  // Skip Next internals, API routes and any file with an extension (icon.svg, robots.txt...)
+  matcher: ["/((?!_next|api|.*\\..*).*)"],
 };
