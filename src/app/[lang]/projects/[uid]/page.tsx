@@ -99,7 +99,6 @@ export default async function ProjectPage({ params: { lang, uid } }: PageParams)
           currentLang={lang}
           languageNames={languageNames}
           label={labels.language_label}
-          className="static lg:static"
         />
       </header>
       <main

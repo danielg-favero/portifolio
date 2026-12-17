@@ -20,7 +20,7 @@ export const Section: React.FC<ISectionProps> = ({
       aria-labelledby={titleId}
       tabIndex={-1}
       className={cn(
-        "w-full px-4 py-20 scroll-mt-8 outline-none",
+        "w-full px-4 py-20 outline-none",
         background && "relative isolate",
         className,
       )}

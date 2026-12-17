@@ -61,7 +61,7 @@ Pesos: 300 (`font-light`, corpo), 400, 500 (`font-medium`, títulos e links), 60
 
 - Espaçamento: escala de 4 px do Tailwind. Padrões: seção `py-20 px-4` com conteúdo em `max-w-7xl`; pilhas `gap-2` / `gap-4` / `gap-8`; título de seção `mb-20 lg:mb-32`.
 - Raio: `rounded-sm`/`rounded` (botões), `rounded-lg` (ícone, slider), `rounded-full` (badges). Cartões sem raio.
-- Sombra: não usada; profundidade vem das superfícies (`surface-*`).
+- Sombra: só `shadow-header`, no header fixo; nos demais, profundidade vem das superfícies (`surface-*`).
 
 ### Movimento
 
@@ -89,6 +89,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 
 ### Header / Nav — `src/components/Header`
 
+- `StickyHeader`: `<header>` fixo com fundo `surface-base` translúcido, blur e `shadow-header`, que só aparecem fora do topo da página (`data-at-top` os esconde). Depois de rolar mais que a própria altura, recebe `data-scrolled`: fica com `h-14` e os textos descem um nível da escala (`group-data-[scrolled]/header:`). Mudou a altura compacta? Ajuste o `scroll-pt-14` do `<html>`; mudou a opacidade? Atualize `scripts/check-contrast.mjs`. O blur fica numa camada interna, nunca no `<header>`, para não prender o menu mobile (`fixed`).
 - Desktop (≥ lg): `<nav aria-label={nav_label}>` com `<ul>` de links `nav`.
 - Mobile (< lg): botão com `aria-expanded`, `aria-controls="mobile-nav"` e rótulo `nav_open`/`nav_close`; painel `invisible` quando fechado (fora da ordem de tabulação).
 - Teclado: abrir leva o foco ao 1º link; Tab/Shift+Tab circulam entre botão e links; Esc fecha e devolve o foco ao botão; escolher um link fecha o menu e foca a seção destino.
@@ -111,7 +112,7 @@ Todo componente interativo herda o anel de `:focus-visible` (2 px `focus`, offse
 
 ### Section / SectionTitle
 
-- `Section` exige `id` (âncora estável em inglês: `hero`, `about`, `experience`, `projects`, `media`) e `titleId`; renderiza `<section aria-labelledby tabIndex={-1}>` com `scroll-mt-8`.
+- `Section` exige `id` (âncora estável em inglês: `hero`, `about`, `experience`, `projects`, `media`) e `titleId`; renderiza `<section aria-labelledby tabIndex={-1}>`. A compensação do header fixo nas âncoras e no foco vem do `scroll-pt-14` no `<html>`.
 - `SectionTitle` exige `id` (= `titleId`) e renderiza o `h2`; o hexágono é `aria-hidden`.
 
 ### FadeIn

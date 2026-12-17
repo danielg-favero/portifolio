@@ -26,7 +26,7 @@ export const LanguageSwitcher = ({
 }: LanguageSwitcherProps) => (
   <nav
     aria-label={label}
-    className={cn("absolute z-10 top-2 left-2 lg:top-6 lg:left-6", className)}
+    className={className}
   >
     <ul className="flex flex-wrap items-center gap-1">
       {locales.map(({ lang, url }) => {
@@ -44,6 +44,7 @@ export const LanguageSwitcher = ({
               className={cn(
                 "inline-flex items-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-sm text-body-sm",
                 "underline-offset-4 decoration-2",
+                "group-data-[scrolled]/header:text-caption motion-safe:transition-[font-size] motion-safe:duration-fast",
                 isCurrent
                   ? "text-content-primary decoration-action-bg"
                   : "text-content-secondary hover:text-content-primary",

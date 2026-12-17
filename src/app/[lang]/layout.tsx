@@ -61,7 +61,7 @@ export default async function RootLayout({
   return (
     <html
       lang={toHtmlLang(lang)}
-      className={cn(poppins.className, "motion-safe:scroll-smooth")}
+      className={cn(poppins.className, "scroll-pt-14 motion-safe:scroll-smooth")}
     >
       <body className="overflow-x-hidden flex flex-col items-center justify-between min-h-screen bg-surface-base text-content-primary relative">
         <UiLabelsProvider labels={labels} lang={lang}>

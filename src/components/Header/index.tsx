@@ -6,6 +6,7 @@ import { GroupField } from "@prismicio/client";
 import { DesktopHeader } from "./DesktopHeader";
 import { MobileHeader } from "./MobileHeader";
 export { HeaderLink } from "./HeaderLink";
+export { StickyHeader } from "./StickyHeader";
 export type { IHeaderLinkProps } from "./types";
 
 import {

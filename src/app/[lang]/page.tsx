@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { SliceZone } from "@prismicio/react";
 
-import { Footer, Header } from "@/components";
+import { Footer, Header, StickyHeader } from "@/components";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
@@ -40,7 +40,7 @@ export default async function Home({
 
   return (
     <>
-      <header className="w-full">
+      <StickyHeader>
         <LanguageSwitcher
           locales={locales}
           currentLang={lang}
@@ -48,7 +48,7 @@ export default async function Home({
           label={labels.language_label}
         />
         <Header links={header.data.links} />
-      </header>
+      </StickyHeader>
       <main
         id="main-content"
         tabIndex={-1}

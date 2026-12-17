@@ -101,6 +101,18 @@ const presetComposites = Object.entries(CONTENT_PRESETS).flatMap(([name, intensi
   );
 });
 
+// Sticky header (src/components/Header/StickyHeader.tsx): surface.base over
+// blurred page content. Worst case behind it is pure white (project images).
+// Keep in sync with the bg-surface-base opacity of the header.
+const HEADER_ALPHA = 0.87;
+const headerComposites = CONTENT_TEXT.map(([fg, min]) => ({
+  fg,
+  bgHex: mix(resolve("surface.base"), "#FFFFFF", HEADER_ALPHA),
+  label: `white+base@${HEADER_ALPHA}`,
+  min,
+  note: "sticky header worst case",
+}));
+
 const luminance = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -120,6 +132,7 @@ const checks = [
   ...pairs.map(([fg, bg, min, note]) => ({ fg, bgHex: resolve(bg), label: bg, min, note })),
   ...composites,
   ...presetComposites,
+  ...headerComposites,
 ];
 
 for (const { fg, bgHex, label, min, note } of checks) {

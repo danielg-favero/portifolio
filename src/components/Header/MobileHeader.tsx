@@ -48,17 +48,14 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ links }) => {
   }, [isOpen]);
 
   return (
-    <div ref={containerRef} className="lg:hidden">
+    <div ref={containerRef} className="ml-auto lg:hidden">
       <Action
         variant="icon"
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={PANEL_ID}
         label={isOpen ? labels.nav_close : labels.nav_open}
-        className={cn(
-          "top-2 right-2 z-20 p-2 lg:p-2",
-          isOpen ? "fixed" : "absolute"
-        )}
+        className="relative z-20 p-2 lg:p-2"
       >
         <Icon name={isOpen ? "close" : "bars"} />
       </Action>

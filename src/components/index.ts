@@ -1,4 +1,4 @@
-import Header, { HeaderLink, IHeaderLinkProps } from "./Header";
+import Header, { HeaderLink, IHeaderLinkProps, StickyHeader } from "./Header";
 
 export * from "./Action";
 export * from "./Badge";
@@ -22,4 +22,4 @@ export * from "./FadeIn";
 export * from "./Typewritter";
 export * from "./UiLabelsProvider";
 export * from "./VisuallyHidden";
-export { Header, HeaderLink, type IHeaderLinkProps };
+export { Header, HeaderLink, StickyHeader, type IHeaderLinkProps };
